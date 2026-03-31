@@ -1,0 +1,63 @@
+:host {
+  display: block;
+}
+
+.dashboard-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(920px circle at 10% 10%, rgba(240, 6, 11, 0.25), transparent 58%),
+    radial-gradient(900px circle at 95% 6%, rgba(119, 2, 255, 0.24), transparent 56%),
+    #070716;
+}
+
+.dashboard-header h1 {
+  color: #fff;
+  font-size: 2rem;
+}
+
+.dashboard-header p {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.section-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.section-head h2 {
+  color: #fff;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.view-more {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.view-more:hover {
+  text-decoration: underline;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+

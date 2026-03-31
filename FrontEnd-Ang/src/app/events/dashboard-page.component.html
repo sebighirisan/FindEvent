@@ -1,0 +1,39 @@
+<section class="dashboard-page">
+  <div class="container py-4 py-lg-5">
+    <div class="dashboard-header mb-4">
+      <h1 class="mb-2">Discover Events</h1>
+      <p class="mb-0">Quickly jump into trending, upcoming, and personalized picks.</p>
+    </div>
+
+    <div class="section-card mb-4">
+      <div class="section-head">
+        <h2>Trending Events</h2>
+        <a routerLink="/events/trending" class="view-more">View all</a>
+      </div>
+      <div class="grid">
+        <app-event-card *ngFor="let item of (trending$ | async)" [event]="item"></app-event-card>
+      </div>
+    </div>
+
+    <div class="section-card mb-4">
+      <div class="section-head">
+        <h2>Upcoming (Going)</h2>
+        <a routerLink="/events/upcoming" class="view-more">View all</a>
+      </div>
+      <div class="grid">
+        <app-event-card *ngFor="let item of (upcoming$ | async)" [event]="item"></app-event-card>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <h2>Recommended for You</h2>
+        <a routerLink="/events/recommended" class="view-more">View all</a>
+      </div>
+      <div class="grid">
+        <app-event-card *ngFor="let item of (recommended$ | async)" [event]="item"></app-event-card>
+      </div>
+    </div>
+  </div>
+</section>
+

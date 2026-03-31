@@ -1,0 +1,105 @@
+:host {
+  display: block;
+}
+
+.event-card {
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(16, 16, 28, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.event-image {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.placeholder-image {
+  background: linear-gradient(140deg, rgba(240, 6, 11, 0.2), rgba(119, 2, 255, 0.25));
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 2rem;
+}
+
+.event-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.event-meta {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.event-type {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(90deg, #f0060b 0%, #ff41f8 55%, #7702ff 100%);
+}
+
+.event-location {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+}
+
+.event-description {
+  color: rgba(255, 255, 255, 0.82);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.event-dates {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.event-stats {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.9rem;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(255, 255, 255, 0.88);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  transition: all 160ms ease;
+}
+
+.icon-btn:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.icon-btn.active {
+  border-color: transparent;
+  background: linear-gradient(90deg, #f0060b 0%, #ff41f8 55%, #7702ff 100%);
+  color: #ffffff;
+}
+
+.btn-gradient {
+  border: 0;
+  color: #0b0b18;
+  font-weight: 700;
+  background: linear-gradient(90deg, #f0060b 0%, #ff41f8 55%, #7702ff 100%);
+}
+

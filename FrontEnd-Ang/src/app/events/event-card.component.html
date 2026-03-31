@@ -1,0 +1,72 @@
+<article class="event-card card border-0 shadow-sm">
+  <img
+    *ngIf="imageSrc(); else placeholderImage"
+    [src]="imageSrc()!"
+    [alt]="event.name + ' image'"
+    class="event-image"
+  />
+  <ng-template #placeholderImage>
+    <div class="event-image placeholder-image d-flex align-items-center justify-content-center">
+      <i class="bi bi-image"></i>
+    </div>
+  </ng-template>
+
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+      <div>
+        <h2 class="event-title mb-1">{{ event.name }}</h2>
+        <div class="event-meta">Uploaded by {{ event.uploadedBy }}</div>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button
+          type="button"
+          class="icon-btn"
+          [class.active]="isInterested()"
+          (click)="toggleInterested()"
+          aria-label="Mark interested"
+          [attr.aria-pressed]="isInterested()"
+        >
+          <i class="bi" [class.bi-heart]="!isInterested()" [class.bi-heart-fill]="isInterested()"></i>
+        </button>
+        <button
+          type="button"
+          class="icon-btn"
+          [class.active]="isGoing()"
+          (click)="toggleGoing()"
+          aria-label="Mark going"
+          [attr.aria-pressed]="isGoing()"
+        >
+          <i class="bi" [class.bi-check-circle]="!isGoing()" [class.bi-check-circle-fill]="isGoing()"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="event-type mb-1">{{ event.type }}</div>
+    <div class="event-location mb-3">
+      <i class="bi bi-geo-alt me-1"></i>{{ event.location }}
+    </div>
+
+    <p class="event-description mb-3">{{ event.description }}</p>
+
+    <div class="event-dates mb-3">
+      <div><strong>Start:</strong> {{ event.startDate | date: 'dd MMM yyyy, HH:mm' }}</div>
+      <div *ngIf="event.endDate"><strong>End:</strong> {{ event.endDate | date: 'dd MMM yyyy, HH:mm' }}</div>
+    </div>
+
+    <div class="event-stats mb-3">
+      <span><i class="bi bi-check2-circle me-1"></i>{{ attendingCount() }} going</span>
+      <span><i class="bi bi-heart-fill me-1"></i>{{ interestedCount() }} interested</span>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button type="button" class="btn btn-outline-light flex-fill" (click)="showOnMap()">
+        <i class="bi bi-map me-1"></i>Show on Map
+      </button>
+      <button type="button" class="btn btn-gradient flex-fill" (click)="openLink()">
+        <i class="bi bi-box-arrow-up-right me-1"></i>Open Link
+      </button>
+    </div>
+  </div>
+</article>
+

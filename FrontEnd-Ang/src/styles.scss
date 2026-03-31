@@ -1,1 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global reset to avoid browser default white margins around pages. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #070716;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

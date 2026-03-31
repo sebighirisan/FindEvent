@@ -1,0 +1,58 @@
+<section class="events-page">
+  <div class="container py-4 py-lg-5">
+    <div class="d-flex justify-content-between align-items-center gap-3 mb-4 flex-wrap">
+      <div>
+        <h1 class="mb-1">All Events</h1>
+        <p class="mb-0">Filter and sort the full event catalog.</p>
+      </div>
+      <a class="btn btn-outline-light" routerLink="/dashboard">Back to Dashboard</a>
+    </div>
+
+    <form class="filters mb-4" [formGroup]="form" (ngSubmit)="applyFilters()">
+      <div class="row g-2">
+        <div class="col-12 col-md-4">
+          <input type="text" class="form-control" formControlName="search" placeholder="Search events..." />
+        </div>
+        <div class="col-12 col-md-2">
+          <input type="text" class="form-control" formControlName="type" placeholder="Type" />
+        </div>
+        <div class="col-12 col-md-2">
+          <input type="text" class="form-control" formControlName="city" placeholder="City" />
+        </div>
+        <div class="col-6 col-md-2">
+          <input type="date" class="form-control" formControlName="startFrom" />
+        </div>
+        <div class="col-6 col-md-2">
+          <input type="date" class="form-control" formControlName="startTo" />
+        </div>
+      </div>
+      <div class="row g-2 mt-1">
+        <div class="col-12 col-md-3">
+          <select class="form-select" formControlName="sort">
+            <option value="soonest">Soonest</option>
+            <option value="popular">Most popular</option>
+            <option value="trending">Trending score</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-2">
+          <button type="submit" class="btn btn-gradient w-100">Apply</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="results-meta mb-3">
+      <span>Total: {{ (total$ | async) ?? 0 }}</span>
+    </div>
+
+    <div class="grid">
+      <app-event-card *ngFor="let event of (items$ | async)" [event]="event"></app-event-card>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2 mt-3">
+      <button class="btn btn-outline-light" type="button" (click)="prevPage()">Previous</button>
+      <button class="btn btn-outline-light" type="button" (click)="nextPage()">Next</button>
+    </div>
+  </div>
+</section>
+
