@@ -1,32 +1,30 @@
-import { createActionGroup, emptyProps, props } from '@ngrx/store';
 import { EventCardData, EventsListQuery } from '../event.model';
 
-export const EventsActions = createActionGroup({
-  source: 'Events',
-  events: {
-    loadDashboardData: emptyProps(),
-    loadDashboardDataSuccess: props<{
-      trending: EventCardData[];
-      recommended: EventCardData[];
-      upcoming: EventCardData[];
-    }>(),
-    loadDashboardDataFailure: props<{ error: string }>(),
+export class LoadDashboardData {
+  static readonly type = '[Events] Load Dashboard Data';
+}
 
-    loadEventsList: props<{ query: EventsListQuery }>(),
-    loadEventsListSuccess: props<{ items: EventCardData[]; total: number }>(),
-    loadEventsListFailure: props<{ error: string }>(),
+export class LoadEventsList {
+  static readonly type = '[Events] Load Events List';
+  constructor(public query: EventsListQuery) {}
+}
 
-    loadTrendingPage: emptyProps(),
-    loadTrendingPageSuccess: props<{ items: EventCardData[] }>(),
-    loadTrendingPageFailure: props<{ error: string }>(),
+export class LoadTrendingPage {
+  static readonly type = '[Events] Load Trending Page';
+}
 
-    loadRecommendedPage: emptyProps(),
-    loadRecommendedPageSuccess: props<{ items: EventCardData[] }>(),
-    loadRecommendedPageFailure: props<{ error: string }>(),
+export class LoadRecommendedPage {
+  static readonly type = '[Events] Load Recommended Page';
+}
 
-    loadUpcomingPage: emptyProps(),
-    loadUpcomingPageSuccess: props<{ items: EventCardData[] }>(),
-    loadUpcomingPageFailure: props<{ error: string }>(),
-  },
-});
+export class LoadUpcomingPage {
+  static readonly type = '[Events] Load Upcoming Page';
+}
+
+export type EventsStateActions =
+  | LoadDashboardData
+  | LoadEventsList
+  | LoadTrendingPage
+  | LoadRecommendedPage
+  | LoadUpcomingPage;
 

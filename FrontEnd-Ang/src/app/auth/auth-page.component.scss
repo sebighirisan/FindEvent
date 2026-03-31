@@ -20,7 +20,7 @@
     radial-gradient(900px circle at 10% 10%, rgba(240, 6, 11, 0.35), transparent 60%),
     radial-gradient(700px circle at 90% 20%, rgba(255, 65, 248, 0.28), transparent 55%),
     radial-gradient(850px circle at 70% 90%, rgba(119, 2, 255, 0.25), transparent 60%),
-    linear-gradient(180deg, #070716 0%, #0b0b18 50%, #070716 100%);
+    linear-gradient(180deg, var(--bg-page) 0%, color-mix(in srgb, var(--bg-page) 92%, #0b0b18 8%) 50%, var(--bg-page) 100%);
   pointer-events: none;
 }
 
@@ -31,14 +31,14 @@
 .auth-card {
   border-radius: 22px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bg-surface);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid var(--border-color) !important;
 }
 
 .auth-left {
-  background: rgba(255, 255, 255, 0.02);
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--bg-surface) 85%, transparent);
+  border-right: 1px solid var(--border-color);
 }
 
 .auth-logo-pill {
@@ -48,22 +48,22 @@
   border-radius: 999px;
   font-weight: 700;
   letter-spacing: 0.2px;
-  color: #fff;
-  background: linear-gradient(90deg, #f0060b 0%, #ff41f8 55%, #7702ff 100%);
+  color: var(--text-primary);
+  background: var(--accent-gradient);
 }
 
 .auth-tagline {
   margin-top: 0.75rem;
   font-size: 1.05rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--text-secondary);
 }
 
 .auth-bullets {
   margin-top: 1.75rem;
   display: grid;
   gap: 1rem;
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--text-muted);
   font-weight: 500;
 }
 
@@ -77,7 +77,7 @@
   margin-top: 0.1rem;
   font-size: 1.05rem;
   line-height: 1;
-  background: linear-gradient(90deg, #f0060b 0%, #ff41f8 55%, #7702ff 100%);
+  background: var(--accent-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -86,13 +86,13 @@
 
 .auth-left-footer {
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--border-color);
 }
 
 .auth-link {
   display: inline-block;
   margin-top: 0.35rem;
-  color: #fff;
+  color: var(--text-primary);
   text-decoration: none;
   font-weight: 600;
   opacity: 0.9;
@@ -104,22 +104,22 @@
 }
 
 .auth-right {
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--text-secondary);
 }
 
 .auth-tabs {
   gap: 0.5rem;
   border-radius: 999px;
   padding: 0.25rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
 }
 
 .auth-pill {
   border-radius: 999px;
   padding: 0.6rem 1.2rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-muted);
   background: transparent;
   border: 0;
 }
@@ -138,23 +138,23 @@
 
 .auth-subtitle {
   margin-bottom: 1.5rem;
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--text-muted);
   max-width: 42ch;
 }
 
 .auth-form label {
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-secondary);
   font-weight: 600;
 }
 
 .form-control {
-  background: rgba(255, 255, 255, 0.06) !important;
-  border-color: rgba(255, 255, 255, 0.14) !important;
-  color: #fff !important;
+  background: var(--bg-input) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
 }
 
 .form-control::placeholder {
-  color: rgba(255, 255, 255, 0.35) !important;
+  color: var(--text-muted) !important;
 }
 
 .form-control:focus {
@@ -174,7 +174,7 @@
   padding: 0.85rem 1rem;
   font-weight: 800;
   color: #0b0b18;
-  background: linear-gradient(90deg, #f0060b 0%, #ff41f8 55%, #7702ff 100%);
+  background: var(--accent-gradient);
   box-shadow: 0 15px 35px rgba(119, 2, 255, 0.25);
 }
 
@@ -184,14 +184,14 @@
 }
 
 .auth-link-muted {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-muted);
   text-decoration: none;
   font-weight: 600;
 }
 
 .auth-link-muted:hover {
   text-decoration: underline;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-secondary);
 }
 
 .auth-demo {
@@ -201,7 +201,7 @@
 @media (max-width: 991.98px) {
   .auth-left {
     border-right: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--border-color);
   }
 }
 

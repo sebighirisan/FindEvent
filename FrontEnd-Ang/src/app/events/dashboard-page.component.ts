@@ -1,15 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Store } from '@ngrx/store';
+import { Store } from '@ngxs/store';
 import { EventCardComponent } from './event-card.component';
-import { EventsActions } from './state/events.actions';
-import {
-  selectDashboardRecommended,
-  selectDashboardTrending,
-  selectDashboardUpcoming,
-  selectLoading,
-} from './state/events.selectors';
+import { LoadDashboardData } from './state/events.actions';
+import { EventsState } from './state/events.state';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -21,13 +16,13 @@ import {
 export class DashboardPageComponent implements OnInit {
   private readonly store = inject(Store);
 
-  protected readonly trending$ = this.store.select(selectDashboardTrending);
-  protected readonly upcoming$ = this.store.select(selectDashboardUpcoming);
-  protected readonly recommended$ = this.store.select(selectDashboardRecommended);
-  protected readonly loading$ = this.store.select(selectLoading);
+  protected readonly trending$ = this.store.select(EventsState.dashboardTrending);
+  protected readonly upcoming$ = this.store.select(EventsState.dashboardUpcoming);
+  protected readonly recommended$ = this.store.select(EventsState.dashboardRecommended);
+  protected readonly loading$ = this.store.select(EventsState.loading);
 
   ngOnInit(): void {
-    this.store.dispatch(EventsActions.loadDashboardData());
+    this.store.dispatch(new LoadDashboardData());
   }
 }
 

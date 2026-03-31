@@ -1,15 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Store } from '@ngrx/store';
+import { Store } from '@ngxs/store';
 import { EventCardComponent } from './event-card.component';
-import { EventsActions } from './state/events.actions';
-import {
-  selectLoading,
-  selectRecommendedPageItems,
-  selectTrendingPageItems,
-  selectUpcomingPageItems,
-} from './state/events.selectors';
+import { LoadRecommendedPage, LoadTrendingPage, LoadUpcomingPage } from './state/events.actions';
+import { EventsState } from './state/events.state';
 
 type FeedMode = 'trending' | 'upcoming' | 'recommended';
 
@@ -24,10 +19,10 @@ export class EventsFeedPageComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly store = inject(Store);
 
-  protected readonly loading$ = this.store.select(selectLoading);
-  protected readonly trending$ = this.store.select(selectTrendingPageItems);
-  protected readonly recommended$ = this.store.select(selectRecommendedPageItems);
-  protected readonly upcoming$ = this.store.select(selectUpcomingPageItems);
+  protected readonly loading$ = this.store.select(EventsState.loading);
+  protected readonly trending$ = this.store.select(EventsState.trendingPageItems);
+  protected readonly recommended$ = this.store.select(EventsState.recommendedPageItems);
+  protected readonly upcoming$ = this.store.select(EventsState.upcomingPageItems);
   protected mode: FeedMode = 'trending';
 
   protected get pageTitle(): string {
@@ -39,9 +34,9 @@ export class EventsFeedPageComponent implements OnInit {
   ngOnInit(): void {
     this.route.data.subscribe((data) => {
       this.mode = (data['mode'] as FeedMode) ?? 'trending';
-      if (this.mode === 'upcoming') this.store.dispatch(EventsActions.loadUpcomingPage());
-      else if (this.mode === 'recommended') this.store.dispatch(EventsActions.loadRecommendedPage());
-      else this.store.dispatch(EventsActions.loadTrendingPage());
+      if (this.mode === 'upcoming') this.store.dispatch(new LoadUpcomingPage());
+      else if (this.mode === 'recommended') this.store.dispatch(new LoadRecommendedPage());
+      else this.store.dispatch(new LoadTrendingPage());
     });
   }
 }

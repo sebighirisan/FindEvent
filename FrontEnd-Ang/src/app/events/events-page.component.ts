@@ -2,12 +2,12 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { Store } from '@ngrx/store';
+import { Store } from '@ngxs/store';
 import { combineLatest } from 'rxjs';
 import { EventCardComponent } from './event-card.component';
 import { EventsListQuery, EventsSort } from './event.model';
-import { EventsActions } from './state/events.actions';
-import { selectListItems, selectListQuery, selectListTotal, selectLoading } from './state/events.selectors';
+import { LoadEventsList } from './state/events.actions';
+import { EventsState } from './state/events.state';
 
 @Component({
   selector: 'app-events-page',
@@ -22,10 +22,10 @@ export class EventsPageComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
-  protected readonly items$ = this.store.select(selectListItems);
-  protected readonly total$ = this.store.select(selectListTotal);
-  protected readonly loading$ = this.store.select(selectLoading);
-  protected readonly query$ = this.store.select(selectListQuery);
+  protected readonly items$ = this.store.select(EventsState.listItems);
+  protected readonly total$ = this.store.select(EventsState.listTotal);
+  protected readonly loading$ = this.store.select(EventsState.loading);
+  protected readonly query$ = this.store.select(EventsState.listQuery);
 
   protected readonly form = this.fb.nonNullable.group({
     search: [''],
@@ -61,7 +61,7 @@ export class EventsPageComponent implements OnInit {
         },
         { emitEvent: false }
       );
-      this.store.dispatch(EventsActions.loadEventsList({ query }));
+      this.store.dispatch(new LoadEventsList(query));
     });
   }
 
