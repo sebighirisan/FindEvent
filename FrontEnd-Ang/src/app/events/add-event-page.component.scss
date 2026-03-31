@@ -1,0 +1,50 @@
+:host {
+  display: block;
+}
+
+.add-event-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px circle at 10% 10%, rgba(37, 99, 235, 0.12), transparent 58%),
+    radial-gradient(900px circle at 95% 8%, rgba(22, 163, 74, 0.12), transparent 58%),
+    var(--bg-page);
+}
+
+.page-head h1 {
+  color: var(--text-primary);
+}
+
+.page-head p {
+  color: var(--text-muted);
+}
+
+.form-card,
+.result-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1rem;
+  color: var(--text-secondary);
+}
+
+.form-label {
+  color: var(--text-secondary);
+}
+
+.form-control {
+  background: var(--bg-input);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.btn-gradient {
+  border: 0;
+  color: #fff;
+  font-weight: 700;
+  background: var(--btn-primary-bg);
+}
+
+.btn-gradient:hover {
+  background: var(--btn-primary-bg-hover);
+}
+

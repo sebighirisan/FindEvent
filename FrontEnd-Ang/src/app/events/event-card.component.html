@@ -1,21 +1,19 @@
-<article class="event-card card border-0 shadow-sm">
-  <img
-    *ngIf="imageSrc(); else placeholderImage"
-    [src]="imageSrc()!"
-    [alt]="event.name + ' image'"
-    class="event-image"
-  />
-  <ng-template #placeholderImage>
-    <div class="event-image placeholder-image d-flex align-items-center justify-content-center">
-      <i class="bi bi-image"></i>
-    </div>
-  </ng-template>
-
-  <div class="card-body p-4">
+<article class="event-card card border-0 shadow-sm" [routerLink]="['/events', event.id]">
+  <div class="card-body p-3">
     <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
       <div>
         <h2 class="event-title mb-1">{{ event.name }}</h2>
-        <div class="event-meta">Uploaded by {{ event.uploadedBy }}</div>
+        <div class="event-meta">
+          Uploaded by
+          <a
+            *ngIf="event.uploadedById; else uploaderText"
+            class="uploader-link"
+            [routerLink]="['/users', event.uploadedById]"
+          >
+            {{ event.uploadedBy }}
+          </a>
+          <ng-template #uploaderText>{{ event.uploadedBy }}</ng-template>
+        </div>
       </div>
 
       <div class="d-flex gap-2">
@@ -23,7 +21,7 @@
           type="button"
           class="icon-btn"
           [class.active]="isInterested()"
-          (click)="toggleInterested()"
+          (click)="$event.stopPropagation(); toggleInterested()"
           aria-label="Mark interested"
           [attr.aria-pressed]="isInterested()"
         >
@@ -33,7 +31,7 @@
           type="button"
           class="icon-btn"
           [class.active]="isGoing()"
-          (click)="toggleGoing()"
+          (click)="$event.stopPropagation(); toggleGoing()"
           aria-label="Mark going"
           [attr.aria-pressed]="isGoing()"
         >
@@ -59,11 +57,11 @@
       <span><i class="bi bi-heart-fill me-1"></i>{{ interestedCount() }} interested</span>
     </div>
 
-    <div class="d-flex gap-2">
-      <button type="button" class="btn btn-outline-light flex-fill" (click)="showOnMap()">
+    <div class="d-flex gap-2 event-actions">
+      <button type="button" class="btn btn-outline-light flex-fill" (click)="$event.stopPropagation(); showOnMap()">
         <i class="bi bi-map me-1"></i>Show on Map
       </button>
-      <button type="button" class="btn btn-gradient flex-fill" (click)="openLink()">
+      <button type="button" class="btn btn-gradient flex-fill" (click)="$event.stopPropagation(); openLink()">
         <i class="bi bi-box-arrow-up-right me-1"></i>Open Link
       </button>
     </div>

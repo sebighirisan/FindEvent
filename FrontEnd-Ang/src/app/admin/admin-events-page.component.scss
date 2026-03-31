@@ -1,0 +1,60 @@
+:host {
+  display: block;
+}
+
+.admin-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px circle at 10% 10%, rgba(37, 99, 235, 0.12), transparent 58%),
+    radial-gradient(900px circle at 95% 8%, rgba(220, 38, 38, 0.1), transparent 58%),
+    var(--bg-page);
+}
+
+.page-head h1 {
+  color: var(--text-primary);
+}
+
+.page-head p {
+  color: var(--text-muted);
+}
+
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1rem;
+  color: var(--text-secondary);
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.item:first-child {
+  border-top: 0;
+}
+
+.item-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.meta {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.item-actions {
+  display: inline-flex;
+  gap: 0.45rem;
+}
+
+.text-muted-line {
+  color: var(--text-muted);
+}
+

@@ -30,6 +30,7 @@ export class AppComponent {
     const path = this.currentUrl().split('?')[0];
     return path !== '/login' && path !== '/signup';
   });
+  protected readonly isProfileMenuOpen = signal(false);
 
   constructor() {
     this.themeService.initTheme();
@@ -41,5 +42,10 @@ export class AppComponent {
 
   protected closeMenu(): void {
     this.isMenuOpen.set(false);
+    this.isProfileMenuOpen.set(false);
+  }
+
+  protected toggleProfileMenu(): void {
+    this.isProfileMenuOpen.update((open) => !open);
   }
 }

@@ -39,9 +39,13 @@ p {
 
 .btn-gradient {
   border: 0;
-  color: #0b0b18;
+  color: #fff;
   font-weight: 700;
-  background: var(--accent-gradient);
+  background: var(--btn-primary-bg);
+}
+
+.btn-gradient:hover {
+  background: var(--btn-primary-bg-hover);
 }
 
 .grid {

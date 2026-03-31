@@ -39,6 +39,24 @@
   margin: 0;
 }
 
+.section-title {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+}
+
+.trending-title {
+  color: #f59e0b;
+}
+
+.upcoming-title {
+  color: #22c55e;
+}
+
+.recommended-title {
+  color: #60a5fa;
+}
+
 .view-more {
   color: var(--text-secondary);
   text-decoration: none;

@@ -7,7 +7,9 @@
 
     <div class="section-card mb-4">
       <div class="section-head">
-        <h2>Trending Events</h2>
+        <h2 class="section-title trending-title">
+          <i class="bi bi-fire me-2"></i>Trending Events
+        </h2>
         <a routerLink="/events/trending" class="view-more">View all</a>
       </div>
       <ng-container *ngIf="trending$ | async as trending">
@@ -34,7 +36,9 @@
 
     <div class="section-card mb-4">
       <div class="section-head">
-        <h2>Upcoming (Going)</h2>
+        <h2 class="section-title upcoming-title">
+          <i class="bi bi-calendar-check me-2"></i>Upcoming (Going)
+        </h2>
         <a routerLink="/events/upcoming" class="view-more">View all</a>
       </div>
       <ng-container *ngIf="upcoming$ | async as upcoming">
@@ -61,7 +65,9 @@
 
     <div class="section-card">
       <div class="section-head">
-        <h2>Recommended for You</h2>
+        <h2 class="section-title recommended-title">
+          <i class="bi bi-stars me-2"></i>Recommended for You
+        </h2>
         <a routerLink="/events/recommended" class="view-more">View all</a>
       </div>
       <ng-container *ngIf="recommended$ | async as recommended">

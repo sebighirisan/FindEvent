@@ -33,6 +33,18 @@ export class EventsFeedPageComponent implements OnInit {
     return 'Trending Events';
   }
 
+  protected get pageIcon(): string {
+    if (this.mode === 'upcoming') return 'bi-calendar-check';
+    if (this.mode === 'recommended') return 'bi-stars';
+    return 'bi-fire';
+  }
+
+  protected get pageAccentClass(): string {
+    if (this.mode === 'upcoming') return 'accent-upcoming';
+    if (this.mode === 'recommended') return 'accent-recommended';
+    return 'accent-trending';
+  }
+
   ngOnInit(): void {
     this.route.data.subscribe((data) => {
       this.mode = (data['mode'] as FeedMode) ?? 'trending';

@@ -1,11 +1,12 @@
 import { CommonModule, DatePipe } from '@angular/common';
 import { Component, Input, computed, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { EventCardData } from './event.model';
 
 @Component({
   selector: 'app-event-card',
   standalone: true,
-  imports: [CommonModule, DatePipe],
+  imports: [CommonModule, DatePipe, RouterLink],
   templateUrl: './event-card.component.html',
   styleUrl: './event-card.component.scss',
 })

@@ -1,0 +1,67 @@
+:host {
+  display: block;
+}
+
+.user-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px circle at 10% 10%, rgba(240, 6, 11, 0.2), transparent 58%),
+    radial-gradient(900px circle at 95% 8%, rgba(119, 2, 255, 0.2), transparent 58%),
+    var(--bg-page);
+}
+
+.profile-card,
+.section-card,
+.privacy-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1rem;
+  color: var(--text-secondary);
+}
+
+h1,
+h2 {
+  color: var(--text-primary);
+}
+
+.text-muted-line {
+  color: var(--text-muted);
+}
+
+.action-row {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.friends-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.friend-chip {
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  text-decoration: none;
+  color: var(--text-secondary);
+}
+
+.friend-chip:hover {
+  text-decoration: underline;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+

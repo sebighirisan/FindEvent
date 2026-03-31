@@ -1,0 +1,46 @@
+<section class="admin-page">
+  <div class="container py-4 py-lg-5">
+    <div class="page-head mb-4">
+      <h1 class="mb-2">Admin Event Moderation</h1>
+      <p class="mb-0">Approve or reject pending submissions. Rejection requires a reason.</p>
+    </div>
+
+    <article class="panel mb-4">
+      <h2 class="mb-3">Pending</h2>
+      <div *ngIf="pending$ | async as pending; else nonePending">
+        <div class="item" *ngFor="let item of pending">
+          <div class="item-main">
+            <strong>{{ item.name }}</strong>
+            <span class="meta">by {{ item.uploadedBy }} • {{ item.type }} • {{ item.location }}</span>
+          </div>
+          <div class="item-actions">
+            <button type="button" class="btn btn-success btn-sm" (click)="approve(item.id)">Approve</button>
+            <button type="button" class="btn btn-danger btn-sm" (click)="reject(item.id)">Reject</button>
+          </div>
+        </div>
+      </div>
+      <ng-template #nonePending>
+        <p class="mb-0 text-muted-line">No pending submissions.</p>
+      </ng-template>
+    </article>
+
+    <article class="panel">
+      <h2 class="mb-3">Processed</h2>
+      <div *ngIf="processed$ | async as processed; else noneProcessed">
+        <div class="item" *ngFor="let item of processed">
+          <div class="item-main">
+            <strong>{{ item.name }}</strong>
+            <span class="meta">
+              Status: {{ item.status }}
+              <span *ngIf="item.rejectionReason"> • Reason: {{ item.rejectionReason }}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <ng-template #noneProcessed>
+        <p class="mb-0 text-muted-line">No processed submissions.</p>
+      </ng-template>
+    </article>
+  </div>
+</section>
+

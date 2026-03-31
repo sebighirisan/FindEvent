@@ -10,7 +10,7 @@ interface EventsListResponse {
 
 @Injectable({ providedIn: 'root' })
 export class EventsApiService {
-  private readonly allEvents: EventCardData[] = [
+  private allEvents: EventCardData[] = [
     {
       id: 'ev-1',
       name: 'Rock in the City',
@@ -21,6 +21,7 @@ export class EventsApiService {
       hyperlink: 'https://example.com/events/rock-in-the-city',
       description: 'Open-air concert with multiple bands and visual effects.',
       uploadedBy: 'Alex Popescu',
+      uploadedById: 'u-alex',
       attendingCount: 324,
       interestedCount: 871,
     },
@@ -34,6 +35,7 @@ export class EventsApiService {
       hyperlink: 'https://example.com/events/street-food-marathon',
       description: 'Food trucks, local chefs, craft beverages, and live DJ sets.',
       uploadedBy: 'Mara Ionescu',
+      uploadedById: 'u-mara',
       attendingCount: 520,
       interestedCount: 1094,
     },
@@ -46,6 +48,7 @@ export class EventsApiService {
       hyperlink: 'https://example.com/events/shakespeare-under-lights',
       description: 'Modern adaptation of a classical Shakespeare play.',
       uploadedBy: 'Ioan Mihail',
+      uploadedById: 'u-ioan',
       attendingCount: 112,
       interestedCount: 286,
     },
@@ -58,6 +61,7 @@ export class EventsApiService {
       hyperlink: 'https://example.com/events/night-run-10k',
       description: 'A 10K race with city lights, music checkpoints, and post-race party.',
       uploadedBy: 'Sports Hub',
+      uploadedById: 'u-sports',
       attendingCount: 739,
       interestedCount: 1330,
     },
@@ -71,6 +75,7 @@ export class EventsApiService {
       hyperlink: 'https://example.com/events/electronic-garden',
       description: 'Chill and progressive electronic sets in an open garden setting.',
       uploadedBy: 'Beatline',
+      uploadedById: 'u-beatline',
       attendingCount: 210,
       interestedCount: 620,
     },
@@ -83,6 +88,7 @@ export class EventsApiService {
       hyperlink: 'https://example.com/events/jazz-wine',
       description: 'Smooth live jazz paired with curated local wine tasting.',
       uploadedBy: 'Ana Pavel',
+      uploadedById: 'u-ana',
       attendingCount: 181,
       interestedCount: 355,
     },
@@ -95,6 +101,7 @@ export class EventsApiService {
       hyperlink: 'https://example.com/events/dance-showcase',
       description: 'A multi-crew dance performance with projection mapping.',
       uploadedBy: 'Move Collective',
+      uploadedById: 'u-move',
       attendingCount: 98,
       interestedCount: 290,
     },
@@ -108,6 +115,7 @@ export class EventsApiService {
       hyperlink: 'https://example.com/events/vintage-market',
       description: 'Vintage fashion, handmade goods, and retro vinyl stalls.',
       uploadedBy: 'Urban Market',
+      uploadedById: 'u-urban',
       attendingCount: 267,
       interestedCount: 489,
     },
@@ -145,6 +153,18 @@ export class EventsApiService {
       }),
       delay(280)
     );
+  }
+
+  getAllEvents(): Observable<EventCardData[]> {
+    return of([...this.allEvents]).pipe(delay(120));
+  }
+
+  getEventById(eventId: string): Observable<EventCardData | null> {
+    return of(this.allEvents.find((event) => event.id === eventId) ?? null).pipe(delay(100));
+  }
+
+  addApprovedEvent(event: EventCardData): void {
+    this.allEvents = [event, ...this.allEvents];
   }
 
   private filterEvents(events: EventCardData[], query: EventsListQuery): EventCardData[] {

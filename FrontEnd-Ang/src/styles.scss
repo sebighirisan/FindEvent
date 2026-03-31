@@ -8,6 +8,10 @@
   --text-muted: rgba(255, 255, 255, 0.68);
   --border-color: rgba(255, 255, 255, 0.12);
   --accent-gradient: linear-gradient(90deg, #f0060b 0%, #ff41f8 55%, #7702ff 100%);
+  --btn-primary-bg: #2563eb;
+  --btn-primary-bg-hover: #1d4ed8;
+  --btn-success-bg: #16a34a;
+  --btn-success-bg-hover: #15803d;
 }
 
 :root[data-theme='light'] {
@@ -19,6 +23,10 @@
   --text-secondary: #272a36;
   --text-muted: #666b7a;
   --border-color: rgba(22, 24, 34, 0.14);
+  --btn-primary-bg: #2563eb;
+  --btn-primary-bg-hover: #1d4ed8;
+  --btn-success-bg: #16a34a;
+  --btn-success-bg-hover: #15803d;
 }
 
 /* Global reset to avoid browser default white margins around pages. */

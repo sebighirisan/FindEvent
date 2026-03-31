@@ -356,14 +356,36 @@
         <a routerLink="/events/trending" routerLinkActive="active" (click)="closeMenu()">Trending</a>
         <a routerLink="/events/upcoming" routerLinkActive="active" (click)="closeMenu()">Upcoming</a>
         <a routerLink="/events/recommended" routerLinkActive="active" (click)="closeMenu()">Recommended</a>
+        <a routerLink="/events/add" routerLinkActive="active" (click)="closeMenu()">Add Event</a>
+        <a routerLink="/admin/events" routerLinkActive="active" (click)="closeMenu()">Admin</a>
         <a routerLink="/settings" routerLinkActive="active" (click)="closeMenu()">Settings</a>
       </nav>
 
       <div class="nav-actions" [class.open]="isMenuOpen()">
-        <a routerLink="/settings" class="btn btn-outline-light profile-btn" (click)="closeMenu()">
-          <i class="bi bi-person-circle me-1"></i>Profile
-        </a>
-        <a routerLink="/login" class="btn btn-gradient" (click)="closeMenu()">Logout</a>
+        <div class="profile-dropdown">
+          <button
+            type="button"
+            class="profile-icon-btn"
+            (click)="toggleProfileMenu()"
+            aria-label="Open profile menu"
+          >
+            <i class="bi bi-person-circle"></i>
+          </button>
+          <div class="dropdown-menu-box" *ngIf="isProfileMenuOpen()">
+            <a routerLink="/events/add" (click)="closeMenu()">
+              <i class="bi bi-calendar-plus me-2"></i>Create Event
+            </a>
+            <a routerLink="/settings" (click)="closeMenu()">
+              <i class="bi bi-sliders me-2"></i>Settings / Options
+            </a>
+            <a routerLink="/users/u-alex" (click)="closeMenu()">
+              <i class="bi bi-person me-2"></i>My Profile
+            </a>
+            <a routerLink="/login" (click)="closeMenu()">
+              <i class="bi bi-box-arrow-right me-2"></i>Logout
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </header>

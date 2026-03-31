@@ -173,9 +173,13 @@
   border-radius: 14px;
   padding: 0.85rem 1rem;
   font-weight: 800;
-  color: #0b0b18;
-  background: var(--accent-gradient);
-  box-shadow: 0 15px 35px rgba(119, 2, 255, 0.25);
+  color: #fff;
+  background: var(--btn-success-bg);
+  box-shadow: 0 12px 24px rgba(22, 163, 74, 0.28);
+}
+
+.auth-submit:hover {
+  background: var(--btn-success-bg-hover);
 }
 
 .auth-submit:disabled {

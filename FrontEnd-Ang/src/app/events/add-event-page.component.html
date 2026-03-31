@@ -1,0 +1,57 @@
+<section class="add-event-page">
+  <div class="container py-4 py-lg-5">
+    <div class="page-head mb-4">
+      <h1 class="mb-2">Add Event</h1>
+      <p class="mb-0">Submitted events are marked as <strong>PENDING</strong> until reviewed by an admin.</p>
+    </div>
+
+    <article class="form-card">
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="name">Name</label>
+            <input id="name" class="form-control" formControlName="name" />
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="type">Type</label>
+            <input id="type" class="form-control" formControlName="type" placeholder="Concert, Festival, Theater..." />
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="location">Location</label>
+            <input id="location" class="form-control" formControlName="location" />
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="startDate">Start date</label>
+            <input id="startDate" type="datetime-local" class="form-control" formControlName="startDate" />
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="endDate">End date (optional)</label>
+            <input id="endDate" type="datetime-local" class="form-control" formControlName="endDate" />
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="hyperlink">Hyperlink</label>
+            <input id="hyperlink" class="form-control" formControlName="hyperlink" placeholder="https://..." />
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="imageBase64">Image (base64, optional)</label>
+            <textarea id="imageBase64" class="form-control" rows="2" formControlName="imageBase64"></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="description">Description</label>
+            <textarea id="description" class="form-control" rows="4" formControlName="description"></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-gradient mt-3">Submit for Review</button>
+      </form>
+    </article>
+
+    <article class="result-card mt-3" *ngIf="lastSubmission as item">
+      <h2 class="mb-2">Submitted</h2>
+      <p class="mb-0">
+        Event <strong>{{ item.name }}</strong> has status <strong>{{ item.status }}</strong>.
+      </p>
+    </article>
+  </div>
+</section>
+

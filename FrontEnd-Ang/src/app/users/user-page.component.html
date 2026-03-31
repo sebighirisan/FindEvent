@@ -1,0 +1,106 @@
+<section class="user-page">
+  <div class="container py-4 py-lg-5" *ngIf="!loading && viewData as view">
+    <ng-container *ngIf="view.profile as profile; else notFound">
+      <div class="profile-card mb-4">
+        <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
+          <div>
+            <h1 class="mb-1">{{ profile.name }}</h1>
+            <p class="mb-0 text-muted-line">{{ profile.location || 'Location not provided' }}</p>
+          </div>
+          <span class="badge rounded-pill" [class.bg-secondary]="profile.isPrivate" [class.bg-success]="!profile.isPrivate">
+            {{ profile.isPrivate ? 'Private profile' : 'Public profile' }}
+          </span>
+        </div>
+        <div class="action-row mt-3" *ngIf="relation && !relation.isSelf">
+          <button
+            type="button"
+            class="btn btn-outline-light btn-sm"
+            (click)="toggleFollow()"
+            [disabled]="relation.blockedByThem || relation.blockedByMe"
+          >
+            <i class="bi me-1" [class.bi-person-check]="relation.isFollowing" [class.bi-person-plus]="!relation.isFollowing"></i>
+            {{ relation.isFollowing ? 'Following' : 'Follow' }}
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline-light btn-sm"
+            (click)="addFriend()"
+            [disabled]="relation.blockedByThem || relation.blockedByMe || relation.isFriend"
+          >
+            <i class="bi bi-people me-1"></i>{{ relation.isFriend ? 'Friends' : 'Add Friend' }}
+          </button>
+          <button type="button" class="btn btn-outline-danger btn-sm" (click)="toggleBlock()">
+            <i class="bi bi-slash-circle me-1"></i>{{ relation.blockedByMe ? 'Unblock' : 'Block' }}
+          </button>
+        </div>
+        <p class="mt-2 mb-0 text-danger small" *ngIf="relation?.blockedByThem">
+          You cannot interact with this user because they blocked you.
+        </p>
+        <p class="mt-3 mb-0 text-muted-line" *ngIf="profile.bio">{{ profile.bio }}</p>
+      </div>
+
+      <ng-container *ngIf="profile.isPrivate || relation?.blockedByThem; else publicProfile">
+        <div class="privacy-card">
+          <h2 class="mb-2">{{ relation?.blockedByThem ? 'Profile unavailable' : 'Profile is private' }}</h2>
+          <p class="mb-0">
+            {{ relation?.blockedByThem ? 'You are blocked by this user.' : 'You can only see limited profile information.' }}
+          </p>
+        </div>
+      </ng-container>
+
+      <ng-template #publicProfile>
+        <div class="section-card mb-4">
+          <h2>Friends</h2>
+          <div *ngIf="profile.friends?.length; else noFriends" class="friends-list">
+            <a *ngFor="let friend of profile.friends" [routerLink]="['/users', friend.id]" class="friend-chip">
+              <i class="bi bi-person-circle me-1"></i>{{ friend.name }}
+            </a>
+          </div>
+          <ng-template #noFriends>
+            <p class="mb-0 text-muted-line">No friends listed.</p>
+          </ng-template>
+        </div>
+
+        <div class="section-card mb-4">
+          <h2>Published Events</h2>
+          <div class="grid" *ngIf="view.publishedEvents.length; else noPublished">
+            <app-event-card *ngFor="let event of view.publishedEvents" [event]="event"></app-event-card>
+          </div>
+          <ng-template #noPublished>
+            <p class="mb-0 text-muted-line">No published events yet.</p>
+          </ng-template>
+        </div>
+
+        <div class="section-card mb-4">
+          <h2>Future Events</h2>
+          <div class="grid" *ngIf="view.futureEvents.length; else noFuture">
+            <app-event-card *ngFor="let event of view.futureEvents" [event]="event"></app-event-card>
+          </div>
+          <ng-template #noFuture>
+            <p class="mb-0 text-muted-line">No future events.</p>
+          </ng-template>
+        </div>
+
+        <div class="section-card">
+          <h2>Past Events</h2>
+          <div class="grid" *ngIf="view.pastEvents.length; else noPast">
+            <app-event-card *ngFor="let event of view.pastEvents" [event]="event"></app-event-card>
+          </div>
+          <ng-template #noPast>
+            <p class="mb-0 text-muted-line">No past events.</p>
+          </ng-template>
+        </div>
+      </ng-template>
+    </ng-container>
+  </div>
+
+  <ng-template #notFound>
+    <div class="container py-5">
+      <div class="privacy-card">
+        <h2 class="mb-2">User not found</h2>
+        <p class="mb-0">This profile does not exist.</p>
+      </div>
+    </div>
+  </ng-template>
+</section>
+

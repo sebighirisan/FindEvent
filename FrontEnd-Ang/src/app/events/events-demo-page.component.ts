@@ -11,6 +11,7 @@ import { EventCardData } from './event.model';
 })
 export class EventsDemoPageComponent {
   protected readonly sampleEvent: EventCardData = {
+    id: 'demo-sample',
     name: 'Rock in the City',
     type: 'Concert',
     location: 'Piata Constitutiei, Bucharest, Romania',
@@ -20,6 +21,7 @@ export class EventsDemoPageComponent {
     description:
       'An open-air concert with top local and international bands, street food, and live visual effects in the city center.',
     uploadedBy: 'Alex Popescu',
+    uploadedById: 'u-alex',
     attendingCount: 324,
     interestedCount: 871,
   };
