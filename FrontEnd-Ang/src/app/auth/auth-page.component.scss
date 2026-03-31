@@ -1,0 +1,207 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  position: relative;
+}
+
+.auth-page {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.auth-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(900px circle at 10% 10%, rgba(240, 6, 11, 0.35), transparent 60%),
+    radial-gradient(700px circle at 90% 20%, rgba(255, 65, 248, 0.28), transparent 55%),
+    radial-gradient(850px circle at 70% 90%, rgba(119, 2, 255, 0.25), transparent 60%),
+    linear-gradient(180deg, #070716 0%, #0b0b18 50%, #070716 100%);
+  pointer-events: none;
+}
+
+.auth-container {
+  position: relative;
+}
+
+.auth-card {
+  border-radius: 22px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.auth-left {
+  background: rgba(255, 255, 255, 0.02);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.auth-logo-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #fff;
+  background: linear-gradient(90deg, #f0060b 0%, #ff41f8 55%, #7702ff 100%);
+}
+
+.auth-tagline {
+  margin-top: 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.auth-bullets {
+  margin-top: 1.75rem;
+  display: grid;
+  gap: 1rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+}
+
+.bullet {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+}
+
+.bullet-icon {
+  margin-top: 0.1rem;
+  font-size: 1.05rem;
+  line-height: 1;
+  background: linear-gradient(90deg, #f0060b 0%, #ff41f8 55%, #7702ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 22px rgba(255, 65, 248, 0.25);
+}
+
+.auth-left-footer {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.auth-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.auth-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.auth-right {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.auth-tabs {
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.25rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.auth-pill {
+  border-radius: 999px;
+  padding: 0.6rem 1.2rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.7);
+  background: transparent;
+  border: 0;
+}
+
+.auth-pill.active {
+  color: #0b0b18 !important;
+  background: linear-gradient(90deg, #f0060b 0%, #ff41f8 55%, #7702ff 100%) !important;
+  box-shadow: 0 10px 30px rgba(255, 65, 248, 0.25);
+}
+
+.auth-title {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  font-weight: 750;
+}
+
+.auth-subtitle {
+  margin-bottom: 1.5rem;
+  color: rgba(255, 255, 255, 0.65);
+  max-width: 42ch;
+}
+
+.auth-form label {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+}
+
+.form-control {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #fff !important;
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.form-control:focus {
+  border-color: rgba(255, 65, 248, 0.55) !important;
+  box-shadow: 0 0 0 0.2rem rgba(255, 65, 248, 0.18) !important;
+}
+
+.invalid-feedback {
+  margin-top: 0.5rem;
+  color: rgba(255, 210, 210, 0.95) !important;
+  font-size: 0.92rem;
+}
+
+.auth-submit {
+  border: 0;
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  font-weight: 800;
+  color: #0b0b18;
+  background: linear-gradient(90deg, #f0060b 0%, #ff41f8 55%, #7702ff 100%);
+  box-shadow: 0 15px 35px rgba(119, 2, 255, 0.25);
+}
+
+.auth-submit:disabled {
+  opacity: 0.6;
+  filter: grayscale(10%);
+}
+
+.auth-link-muted {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-link-muted:hover {
+  text-decoration: underline;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.auth-demo {
+  font-size: 0.95rem;
+}
+
+@media (max-width: 991.98px) {
+  .auth-left {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
