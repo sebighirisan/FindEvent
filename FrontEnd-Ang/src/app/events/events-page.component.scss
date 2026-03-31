@@ -7,41 +7,41 @@
   background:
     radial-gradient(900px circle at 10% 10%, rgba(240, 6, 11, 0.21), transparent 60%),
     radial-gradient(900px circle at 92% 8%, rgba(119, 2, 255, 0.21), transparent 60%),
-    #070716;
-  color: #fff;
+    var(--bg-page);
+  color: var(--text-primary);
 }
 
 h1 {
-  color: #fff;
+  color: var(--text-primary);
 }
 
 p {
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-muted);
 }
 
 .filters {
   padding: 0.9rem;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
 }
 
 .form-control,
 .form-select {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.18);
-  color: #fff;
+  background: var(--bg-input);
+  border-color: var(--border-color);
+  color: var(--text-primary);
 }
 
 .form-control::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--text-muted);
 }
 
 .btn-gradient {
   border: 0;
   color: #0b0b18;
   font-weight: 700;
-  background: linear-gradient(90deg, #f0060b 0%, #ff41f8 55%, #7702ff 100%);
+  background: var(--accent-gradient);
 }
 
 .grid {

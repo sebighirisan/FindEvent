@@ -1,0 +1,87 @@
+:host {
+  display: block;
+}
+
+.settings-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px circle at 10% 10%, rgba(240, 6, 11, 0.2), transparent 58%),
+    radial-gradient(900px circle at 95% 8%, rgba(119, 2, 255, 0.2), transparent 58%),
+    var(--bg-page);
+}
+
+.page-head h1 {
+  color: var(--text-primary);
+}
+
+.page-head p {
+  color: var(--text-muted);
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.settings-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1rem;
+  color: var(--text-secondary);
+}
+
+.card-title {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.form-label,
+.form-check-label {
+  color: var(--text-secondary);
+}
+
+.label-with-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.label-with-icon i {
+  opacity: 0.9;
+}
+
+.form-control,
+.form-select {
+  background: var(--bg-input);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.form-select option {
+  color: #111;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.btn-gradient {
+  border: 0;
+  color: #0b0b18;
+  font-weight: 700;
+  background: var(--accent-gradient);
+}
+
+.save-ok {
+  color: #90ffb8;
+  font-weight: 600;
+}
+
+@media (min-width: 992px) {
+  .settings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+

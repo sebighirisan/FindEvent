@@ -3,6 +3,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
+import { ThemeService } from './core/theme.service';
 
 @Component({
   selector: 'app-root',
@@ -13,6 +14,7 @@ import { filter, map, startWith } from 'rxjs';
 export class AppComponent {
   protected readonly title = 'FrontEnd-Ang';
   private readonly router = inject(Router);
+  private readonly themeService = inject(ThemeService);
   protected readonly isMenuOpen = signal(false);
 
   private readonly currentUrl = toSignal(
@@ -28,6 +30,10 @@ export class AppComponent {
     const path = this.currentUrl().split('?')[0];
     return path !== '/login' && path !== '/signup';
   });
+
+  constructor() {
+    this.themeService.initTheme();
+  }
 
   protected toggleMenu(): void {
     this.isMenuOpen.update((open) => !open);

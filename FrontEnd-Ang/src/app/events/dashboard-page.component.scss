@@ -7,21 +7,21 @@
   background:
     radial-gradient(920px circle at 10% 10%, rgba(240, 6, 11, 0.25), transparent 58%),
     radial-gradient(900px circle at 95% 6%, rgba(119, 2, 255, 0.24), transparent 56%),
-    #070716;
+    var(--bg-page);
 }
 
 .dashboard-header h1 {
-  color: #fff;
+  color: var(--text-primary);
   font-size: 2rem;
 }
 
 .dashboard-header p {
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--text-muted);
 }
 
 .section-card {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: 16px;
   padding: 1rem;
 }
@@ -34,13 +34,13 @@
 }
 
 .section-head h2 {
-  color: #fff;
+  color: var(--text-primary);
   font-size: 1.2rem;
   margin: 0;
 }
 
 .view-more {
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-secondary);
   text-decoration: none;
   font-weight: 600;
 }

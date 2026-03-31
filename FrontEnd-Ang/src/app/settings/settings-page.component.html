@@ -1,0 +1,112 @@
+<section class="settings-page">
+  <div class="container py-4 py-lg-5">
+    <div class="page-head mb-4">
+      <h1 class="mb-2">Settings</h1>
+      <p class="mb-0">Manage language, theme, notifications, and account details.</p>
+    </div>
+
+    <div class="settings-grid">
+      <article class="settings-card">
+        <h2 class="card-title">Preferences</h2>
+        <form [formGroup]="preferencesForm" (ngSubmit)="savePreferences()">
+          <div class="mb-3">
+            <label for="language" class="form-label label-with-icon">
+              <i class="bi bi-translate me-2" aria-hidden="true"></i>
+              Language
+            </label>
+            <select id="language" class="form-select" formControlName="language">
+              <option value="en">English</option>
+              <option value="ro">Romanian</option>
+              <option value="de">German</option>
+              <option value="fr">French</option>
+            </select>
+            <small class="hint">i18n behavior will be connected later.</small>
+          </div>
+
+          <div class="mb-3">
+            <label for="theme" class="form-label label-with-icon">
+              <i class="bi bi-moon-stars-fill me-2" aria-hidden="true"></i>
+              Theme
+            </label>
+            <select id="theme" class="form-select" formControlName="theme">
+              <option value="system">System</option>
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+            </select>
+            <small class="hint">Theme switch functionality will be added later.</small>
+          </div>
+
+          <div class="form-check mb-2">
+            <input id="pushNotifications" type="checkbox" class="form-check-input" formControlName="pushNotifications" />
+            <label for="pushNotifications" class="form-check-label label-with-icon">
+              <i class="bi bi-bell me-2" aria-hidden="true"></i>
+              Receive push notifications
+            </label>
+          </div>
+
+          <div class="form-check mb-3">
+            <input id="emailNotifications" type="checkbox" class="form-check-input" formControlName="emailNotifications" />
+            <label for="emailNotifications" class="form-check-label label-with-icon">
+              <i class="bi bi-envelope me-2" aria-hidden="true"></i>
+              Receive email notifications
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-gradient">Save Preferences</button>
+          <span class="save-ok ms-2" *ngIf="preferencesSaved">Saved</span>
+        </form>
+      </article>
+
+      <article class="settings-card">
+        <h2 class="card-title">Account Details</h2>
+        <form [formGroup]="accountForm" (ngSubmit)="saveAccount()">
+          <div class="mb-3">
+            <label for="email" class="form-label label-with-icon">
+              <i class="bi bi-envelope-at me-2" aria-hidden="true"></i>
+              Email
+            </label>
+            <input id="email" type="email" class="form-control" formControlName="email" />
+            <div class="invalid-feedback d-block" *ngIf="accountForm.controls.email.touched && accountForm.controls.email.invalid">
+              Please enter a valid email address.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="currentPassword" class="form-label label-with-icon">
+              <i class="bi bi-key me-2" aria-hidden="true"></i>
+              Current password
+            </label>
+            <input id="currentPassword" type="password" class="form-control" formControlName="currentPassword" />
+            <div
+              class="invalid-feedback d-block"
+              *ngIf="accountForm.controls.currentPassword.touched && accountForm.controls.currentPassword.invalid"
+            >
+              Current password must be at least 8 characters.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="newPassword" class="form-label label-with-icon">
+              <i class="bi bi-shield-lock me-2" aria-hidden="true"></i>
+              New password
+            </label>
+            <input id="newPassword" type="password" class="form-control" formControlName="newPassword" />
+          </div>
+
+          <div class="mb-3">
+            <label for="confirmPassword" class="form-label label-with-icon">
+              <i class="bi bi-shield-check me-2" aria-hidden="true"></i>
+              Confirm new password
+            </label>
+            <input id="confirmPassword" type="password" class="form-control" formControlName="confirmPassword" />
+            <div class="invalid-feedback d-block" *ngIf="passwordMismatch">Passwords do not match.</div>
+          </div>
+
+          <button type="submit" class="btn btn-gradient">Update Account</button>
+          <span class="save-ok ms-2" *ngIf="accountSaved">Updated</span>
+        </form>
+      </article>
+    </div>
+  </div>
+</section>
+

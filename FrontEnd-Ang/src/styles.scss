@@ -1,10 +1,35 @@
+:root {
+  --bg-page: #070716;
+  --bg-navbar: rgba(7, 7, 22, 0.82);
+  --bg-surface: rgba(255, 255, 255, 0.04);
+  --bg-input: rgba(255, 255, 255, 0.06);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.82);
+  --text-muted: rgba(255, 255, 255, 0.68);
+  --border-color: rgba(255, 255, 255, 0.12);
+  --accent-gradient: linear-gradient(90deg, #f0060b 0%, #ff41f8 55%, #7702ff 100%);
+}
+
+:root[data-theme='light'] {
+  --bg-page: #f5f7fc;
+  --bg-navbar: rgba(255, 255, 255, 0.88);
+  --bg-surface: rgba(255, 255, 255, 0.95);
+  --bg-input: #ffffff;
+  --text-primary: #161822;
+  --text-secondary: #272a36;
+  --text-muted: #666b7a;
+  --border-color: rgba(22, 24, 34, 0.14);
+}
+
 /* Global reset to avoid browser default white margins around pages. */
 html,
 body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: #070716;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 *,
