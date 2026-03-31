@@ -2,15 +2,14 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Store } from '@ngxs/store';
-import { EventCardComponent } from './event-card.component';
-import { LoadRecommendedPage, LoadTrendingPage, LoadUpcomingPage } from './state/events.actions';
-import { EventsState } from './state/events.state';
+import { EventCardComponent } from '../event-card/event-card.component';
+import { EventsState } from 'app/ngxs/state/events.state';
+import { LoadRecommendedPage, LoadTrendingPage, LoadUpcomingPage } from 'app/ngxs/actions/events.actions';
 
 type FeedMode = 'trending' | 'upcoming' | 'recommended';
 
 @Component({
   selector: 'app-events-feed-page',
-  standalone: true,
   imports: [CommonModule, RouterLink, EventCardComponent],
   templateUrl: './events-feed-page.component.html',
   styleUrl: './events-feed-page.component.scss',

@@ -1,4 +1,4 @@
-import { EventCardData } from '../events/event.model';
+import { EventCardData } from '../models/event.model';
 
 export interface UserProfileData {
   id: string;

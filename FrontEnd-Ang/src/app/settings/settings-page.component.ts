@@ -1,11 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AppTheme, ThemeService } from '../core/theme.service';
+import { AppTheme, ThemeService } from '../services/theme.service';
 
 @Component({
   selector: 'app-settings-page',
-  standalone: true,
+
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './settings-page.component.html',
   styleUrl: './settings-page.component.scss',

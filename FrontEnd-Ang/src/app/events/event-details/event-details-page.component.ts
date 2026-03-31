@@ -2,12 +2,11 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs/operators';
-import { EventCardData } from './event.model';
-import { EventsApiService } from './events-api.service';
+import { EventCardData } from '../../models/event.model';
+import { EventsApiService } from '../../services/events-api.service';
 
 @Component({
   selector: 'app-event-details-page',
-  standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './event-details-page.component.html',
   styleUrl: './event-details-page.component.scss',

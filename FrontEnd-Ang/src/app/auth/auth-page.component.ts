@@ -8,15 +8,12 @@ import {
   Validators,
 } from '@angular/forms';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
-
-type AuthMode = 'login' | 'signup';
 
 @Component({
   selector: 'app-auth-page',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './auth-page.component.html',
   styleUrl: './auth-page.component.scss',
 })

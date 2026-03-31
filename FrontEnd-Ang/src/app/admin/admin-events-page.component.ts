@@ -1,12 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { EventModerationService } from '../events/event-moderation.service';
-import { EventSubmission } from '../events/event.model';
+import { EventSubmission } from '../models/event.model';
+import { EventModerationService } from 'app/services/event-moderation.service';
 
 @Component({
   selector: 'app-admin-events-page',
-  standalone: true,
   imports: [CommonModule],
   templateUrl: './admin-events-page.component.html',
   styleUrl: './admin-events-page.component.scss',

@@ -1,0 +1,60 @@
+<section class="dashboard">
+  <div class="container py-4 py-lg-5">
+    <div class="dashboard-header mb-4">
+      <h1 class="mb-2">Discover Events</h1>
+      <p class="mb-0">Quickly jump into trending, upcoming, and personalized picks.</p>
+    </div>
+
+    <div class="section-card mb-4">
+      <div class="section-head">
+        <h2 class="section-title trending-title">
+          <i class="bi bi-fire me-2"></i>Trending Events
+        </h2>
+        <a routerLink="/events/trending" class="view-more">View all</a>
+      </div>
+      <ng-container *ngIf="trending$ | async as trending">
+        <div class="grid">
+          <app-event-card
+            *ngFor="let item of trending"
+            [event]="item"
+          ></app-event-card>
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="section-card mb-4">
+      <div class="section-head">
+        <h2 class="section-title upcoming-title">
+          <i class="bi bi-calendar-check me-2"></i>Upcoming (Going)
+        </h2>
+        <a routerLink="/events/upcoming" class="view-more">View all</a>
+      </div>
+      <ng-container *ngIf="upcoming$ | async as upcoming">
+        <div class="grid">
+          <app-event-card
+            *ngFor="let item of upcoming"
+            [event]="item"
+          ></app-event-card>
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <h2 class="section-title recommended-title">
+          <i class="bi bi-stars me-2"></i>Recommended for You
+        </h2>
+        <a routerLink="/events/recommended" class="view-more">View all</a>
+      </div>
+      <ng-container *ngIf="recommended$ | async as recommended">
+        <div class="grid">
+          <app-event-card
+            *ngFor="let item of recommended"
+            [event]="item"
+          ></app-event-card>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</section>
+

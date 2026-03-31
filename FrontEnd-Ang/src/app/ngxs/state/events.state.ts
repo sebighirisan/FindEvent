@@ -1,15 +1,15 @@
 import { Injectable, inject } from '@angular/core';
 import { Action, Selector, State, StateContext } from '@ngxs/store';
 import { catchError, forkJoin, tap, throwError } from 'rxjs';
-import { EventCardData, EventsListQuery } from '../event.model';
-import { EventsApiService } from '../events-api.service';
 import {
   LoadDashboardData,
   LoadEventsList,
   LoadRecommendedPage,
   LoadTrendingPage,
   LoadUpcomingPage,
-} from './events.actions';
+} from '../actions/events.actions';
+import { EventCardData, EventsListQuery } from '../../models/event.model';
+import { EventsApiService } from '../../services/events-api.service';
 
 export interface EventsStateModel {
   dashboardTrending: EventCardData[];

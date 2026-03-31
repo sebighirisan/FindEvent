@@ -42,16 +42,16 @@
           </div>
         </div>
 
-        <button type="submit" class="btn btn-gradient mt-3">Submit for Review</button>
+        <button [disabled]="form.invalid" type="submit" class="btn btn-gradient mt-3">Submit for Review</button>
       </form>
     </article>
 
     <article class="result-card mt-3" *ngIf="lastSubmission as item">
       <h2 class="mb-2">Submitted</h2>
       <p class="mb-0">
-        Event <strong>{{ item.name }}</strong> has status <strong>{{ item.status }}</strong>.
+        Event <strong>{{ item.name }}</strong> has status <strong>{{ item.status }}</strong
+        >.
       </p>
     </article>
   </div>
 </section>
-

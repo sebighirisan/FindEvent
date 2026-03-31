@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, map } from 'rxjs';
-import { EventCardData, EventSubmission, EventSubmissionDraft } from './event.model';
-import { EventsApiService } from './events-api.service';
+import { EventCardData, EventSubmission, EventSubmissionDraft } from '../models/event.model';
+import { EventsApiService } from '../services/events-api.service';
 
 @Injectable({ providedIn: 'root' })
 export class EventModerationService {

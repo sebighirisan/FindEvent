@@ -5,14 +5,13 @@ import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { combineLatest, map } from 'rxjs';
-import { EventCardComponent } from './event-card.component';
-import { EventsListQuery, EventsSort } from './event.model';
-import { LoadEventsList } from './state/events.actions';
-import { EventsState } from './state/events.state';
+import { EventCardComponent } from './event-card/event-card.component';
+import { EventsListQuery, EventsSort } from '../models/event.model';
+import { EventsState } from 'app/ngxs/state/events.state';
+import { LoadEventsList } from 'app/ngxs/actions/events.actions';
 
 @Component({
   selector: 'app-events-page',
-  standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink, EventCardComponent],
   templateUrl: './events-page.component.html',
   styleUrl: './events-page.component.scss',

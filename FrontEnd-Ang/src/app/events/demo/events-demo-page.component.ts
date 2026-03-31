@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { EventCardComponent } from './event-card.component';
-import { EventCardData } from './event.model';
+import { EventCardComponent } from '../event-card/event-card.component';
+import { EventCardData } from '../../models/event.model';
 
 @Component({
   selector: 'app-events-demo-page',
-  standalone: true,
+
   imports: [EventCardComponent],
   templateUrl: './events-demo-page.component.html',
   styleUrl: './events-demo-page.component.scss',

@@ -8,7 +8,7 @@
           <div class="row g-0">
             <div class="col-12 col-lg-5 auth-left p-4 p-lg-5">
               <div class="auth-brand mb-3">
-                <div class="auth-logo-pill">Voxa</div>
+                <div class="auth-logo-pill">FindEvent</div>
                 <div class="auth-tagline">Events management, simplified.</div>
               </div>
 
@@ -28,31 +28,16 @@
               </div>
 
               <div class="auth-left-footer mt-4">
-                <div class="small text-white-50">Already have an account?</div>
-                <a routerLink="/login" class="auth-link">Go to Login</a>
+                <div class="small text-white-50">
+                  {{ mode() === 'login' ? "Don't have an account?" : 'Already have an account?' }}
+                </div>
+                <a [routerLink]="mode() === 'login' ? '/signup' : '/login'" class="auth-link">
+                  {{ mode() === 'login' ? 'Signup' : 'Login' }}
+                </a>
               </div>
             </div>
 
             <div class="col-12 col-lg-7 auth-right p-4 p-lg-5">
-              <div class="auth-tabs nav nav-pills mb-4" role="tablist">
-                <a
-                  class="nav-link auth-pill"
-                  routerLink="/login"
-                  routerLinkActive="active"
-                  [routerLinkActiveOptions]="{ exact: true }"
-                >
-                  Login
-                </a>
-                <a
-                  class="nav-link auth-pill"
-                  routerLink="/signup"
-                  routerLinkActive="active"
-                  [routerLinkActiveOptions]="{ exact: true }"
-                >
-                  Sign up
-                </a>
-              </div>
-
               <h1 class="auth-title">
                 {{ mode() === 'login' ? 'Welcome back' : 'Create your account' }}
               </h1>
@@ -77,9 +62,9 @@
                       placeholder="you@example.com"
                       autocomplete="email"
                     />
-                    <div class="invalid-feedback d-block" *ngIf="loginForm.controls.email.touched && loginForm.controls.email.invalid">
-                      Please enter a valid email.
-                    </div>
+                    @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
+                      <div class="invalid-feedback d-block">Please enter a valid email.</div>
+                    }
                   </div>
 
                   <div class="mb-3">
@@ -92,9 +77,9 @@
                       placeholder="Your password"
                       autocomplete="current-password"
                     />
-                    <div class="invalid-feedback d-block" *ngIf="loginForm.controls.password.touched && loginForm.controls.password.invalid">
-                      Password must be at least 8 characters.
-                    </div>
+                    @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+                      <div class="invalid-feedback d-block">Password must be at least 8 characters.</div>
+                    }
                   </div>
 
                   <div class="d-flex align-items-center justify-content-between mb-3">
@@ -117,9 +102,9 @@
                       placeholder="Your name"
                       autocomplete="name"
                     />
-                    <div class="invalid-feedback d-block" *ngIf="signupForm.controls.name.touched && signupForm.controls.name.invalid">
-                      Name must be at least 2 characters.
-                    </div>
+                    @if (signupForm.controls.name.touched && signupForm.controls.name.invalid) {
+                      <div class="invalid-feedback d-block">Name must be at least 2 characters.</div>
+                    }
                   </div>
 
                   <div class="mb-3">
@@ -132,9 +117,9 @@
                       placeholder="you@example.com"
                       autocomplete="email"
                     />
-                    <div class="invalid-feedback d-block" *ngIf="signupForm.controls.email.touched && signupForm.controls.email.invalid">
-                      Please enter a valid email.
-                    </div>
+                    @if (signupForm.controls.email.touched && signupForm.controls.email.invalid) {
+                      <div class="invalid-feedback d-block">Please enter a valid email.</div>
+                    }
                   </div>
 
                   <div class="mb-3">
@@ -147,9 +132,9 @@
                       placeholder="At least 8 characters"
                       autocomplete="new-password"
                     />
-                    <div class="invalid-feedback d-block" *ngIf="signupForm.controls.password.touched && signupForm.controls.password.invalid">
-                      Password must be at least 8 characters.
-                    </div>
+                    @if (signupForm.controls.password.touched && signupForm.controls.password.invalid) {
+                      <div class="invalid-feedback d-block">Password must be at least 8 characters.</div>
+                    }
                   </div>
 
                   <div class="mb-3">
@@ -162,13 +147,22 @@
                       placeholder="Repeat your password"
                       autocomplete="new-password"
                     />
-                    <div class="invalid-feedback d-block" *ngIf="(signupForm.controls.confirmPassword.touched && signupForm.controls.confirmPassword.invalid) || passwordMismatch">
-                      {{ passwordMismatch ? 'Passwords do not match.' : 'Please confirm your password.' }}
-                    </div>
+                    @if (
+                      (signupForm.controls.confirmPassword.touched && signupForm.controls.confirmPassword.invalid) ||
+                      passwordMismatch
+                    ) {
+                      <div class="invalid-feedback d-block">
+                        {{ passwordMismatch ? 'Passwords do not match.' : 'Please confirm your password.' }}
+                      </div>
+                    }
                   </div>
                 </ng-template>
 
-                <button type="submit" class="btn auth-submit w-100 mt-2" [disabled]="mode() === 'login' ? loginForm.invalid : signupForm.invalid">
+                <button
+                  type="submit"
+                  class="btn auth-submit w-100 mt-2"
+                  [disabled]="mode() === 'login' ? loginForm.invalid : signupForm.invalid"
+                >
                   {{ mode() === 'login' ? 'Login' : 'Create account' }}
                 </button>
 
@@ -183,4 +177,3 @@
     </div>
   </div>
 </div>
-

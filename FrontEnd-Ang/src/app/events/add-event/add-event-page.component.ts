@@ -1,12 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { EventModerationService } from './event-moderation.service';
-import { EventSubmission } from './event.model';
+import { EventSubmission } from '../../models/event.model';
+import { EventModerationService } from 'app/services/event-moderation.service';
 
 @Component({
   selector: 'app-add-event-page',
-  standalone: true,
+
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './add-event-page.component.html',
   styleUrl: './add-event-page.component.scss',

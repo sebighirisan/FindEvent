@@ -3,13 +3,13 @@ import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
-import { EventCardComponent } from '../events/event-card.component';
+import { EventCardComponent } from '../events/event-card/event-card.component';
 import { UserProfileViewData, UserRelationData } from './user.model';
 import { UsersApiService } from './users-api.service';
 
 @Component({
   selector: 'app-user-page',
-  standalone: true,
+
   imports: [CommonModule, RouterLink, EventCardComponent],
   templateUrl: './user-page.component.html',
   styleUrl: './user-page.component.scss',

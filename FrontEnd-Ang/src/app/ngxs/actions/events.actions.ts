@@ -1,4 +1,4 @@
-import { EventCardData, EventsListQuery } from '../event.model';
+import { EventsListQuery } from "../../models/event.model";
 
 export class LoadDashboardData {
   static readonly type = '[Events] Load Dashboard Data';
@@ -6,6 +6,7 @@ export class LoadDashboardData {
 
 export class LoadEventsList {
   static readonly type = '[Events] Load Events List';
+
   constructor(public query: EventsListQuery) {}
 }
 

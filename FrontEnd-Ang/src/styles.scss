@@ -45,3 +45,8 @@ body {
 *::after {
   box-sizing: border-box;
 }
+
+
+button:disabled {
+  cursor: not-allowed !important;
+}
