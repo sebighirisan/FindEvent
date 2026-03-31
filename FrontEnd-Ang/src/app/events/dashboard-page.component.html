@@ -10,9 +10,26 @@
         <h2>Trending Events</h2>
         <a routerLink="/events/trending" class="view-more">View all</a>
       </div>
-      <div class="grid">
-        <app-event-card *ngFor="let item of (trending$ | async)" [event]="item"></app-event-card>
-      </div>
+      <ng-container *ngIf="trending$ | async as trending">
+        <div class="grid">
+          <app-event-card
+            *ngFor="let item of (trending | slice : (trendingPage - 1) * pageSize : trendingPage * pageSize)"
+            [event]="item"
+          ></app-event-card>
+        </div>
+        <div class="pager" *ngIf="trending.length > pageSize">
+          <button class="btn btn-outline-light btn-sm" type="button" (click)="prev('trending')" [disabled]="trendingPage === 1">Previous</button>
+          <span>Page {{ trendingPage }} / {{ pageCount(trending.length) }}</span>
+          <button
+            class="btn btn-outline-light btn-sm"
+            type="button"
+            (click)="next('trending', trending.length)"
+            [disabled]="trendingPage >= pageCount(trending.length)"
+          >
+            Next
+          </button>
+        </div>
+      </ng-container>
     </div>
 
     <div class="section-card mb-4">
@@ -20,9 +37,26 @@
         <h2>Upcoming (Going)</h2>
         <a routerLink="/events/upcoming" class="view-more">View all</a>
       </div>
-      <div class="grid">
-        <app-event-card *ngFor="let item of (upcoming$ | async)" [event]="item"></app-event-card>
-      </div>
+      <ng-container *ngIf="upcoming$ | async as upcoming">
+        <div class="grid">
+          <app-event-card
+            *ngFor="let item of (upcoming | slice : (upcomingPage - 1) * pageSize : upcomingPage * pageSize)"
+            [event]="item"
+          ></app-event-card>
+        </div>
+        <div class="pager" *ngIf="upcoming.length > pageSize">
+          <button class="btn btn-outline-light btn-sm" type="button" (click)="prev('upcoming')" [disabled]="upcomingPage === 1">Previous</button>
+          <span>Page {{ upcomingPage }} / {{ pageCount(upcoming.length) }}</span>
+          <button
+            class="btn btn-outline-light btn-sm"
+            type="button"
+            (click)="next('upcoming', upcoming.length)"
+            [disabled]="upcomingPage >= pageCount(upcoming.length)"
+          >
+            Next
+          </button>
+        </div>
+      </ng-container>
     </div>
 
     <div class="section-card">
@@ -30,9 +64,26 @@
         <h2>Recommended for You</h2>
         <a routerLink="/events/recommended" class="view-more">View all</a>
       </div>
-      <div class="grid">
-        <app-event-card *ngFor="let item of (recommended$ | async)" [event]="item"></app-event-card>
-      </div>
+      <ng-container *ngIf="recommended$ | async as recommended">
+        <div class="grid">
+          <app-event-card
+            *ngFor="let item of (recommended | slice : (recommendedPage - 1) * pageSize : recommendedPage * pageSize)"
+            [event]="item"
+          ></app-event-card>
+        </div>
+        <div class="pager" *ngIf="recommended.length > pageSize">
+          <button class="btn btn-outline-light btn-sm" type="button" (click)="prev('recommended')" [disabled]="recommendedPage === 1">Previous</button>
+          <span>Page {{ recommendedPage }} / {{ pageCount(recommended.length) }}</span>
+          <button
+            class="btn btn-outline-light btn-sm"
+            type="button"
+            (click)="next('recommended', recommended.length)"
+            [disabled]="recommendedPage >= pageCount(recommended.length)"
+          >
+            Next
+          </button>
+        </div>
+      </ng-container>
     </div>
   </div>
 </section>

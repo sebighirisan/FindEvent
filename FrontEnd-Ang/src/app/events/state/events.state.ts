@@ -64,17 +64,17 @@ export class EventsState {
 
   @Selector()
   static dashboardTrending(state: EventsStateModel): EventCardData[] {
-    return state.dashboardTrending.slice(0, 6);
+    return state.dashboardTrending;
   }
 
   @Selector()
   static dashboardRecommended(state: EventsStateModel): EventCardData[] {
-    return state.dashboardRecommended.slice(0, 6);
+    return state.dashboardRecommended;
   }
 
   @Selector()
   static dashboardUpcoming(state: EventsStateModel): EventCardData[] {
-    return state.dashboardUpcoming.slice(0, 6);
+    return state.dashboardUpcoming;
   }
 
   @Selector()

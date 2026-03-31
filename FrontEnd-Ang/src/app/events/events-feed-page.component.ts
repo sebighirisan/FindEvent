@@ -24,6 +24,8 @@ export class EventsFeedPageComponent implements OnInit {
   protected readonly recommended$ = this.store.select(EventsState.recommendedPageItems);
   protected readonly upcoming$ = this.store.select(EventsState.upcomingPageItems);
   protected mode: FeedMode = 'trending';
+  protected page = 1;
+  protected readonly pageSize = 4;
 
   protected get pageTitle(): string {
     if (this.mode === 'upcoming') return 'Upcoming Events (Going)';
@@ -34,10 +36,23 @@ export class EventsFeedPageComponent implements OnInit {
   ngOnInit(): void {
     this.route.data.subscribe((data) => {
       this.mode = (data['mode'] as FeedMode) ?? 'trending';
+      this.page = 1;
       if (this.mode === 'upcoming') this.store.dispatch(new LoadUpcomingPage());
       else if (this.mode === 'recommended') this.store.dispatch(new LoadRecommendedPage());
       else this.store.dispatch(new LoadTrendingPage());
     });
+  }
+
+  protected pageCount(total: number): number {
+    return Math.max(1, Math.ceil(total / this.pageSize));
+  }
+
+  protected next(total: number): void {
+    this.page = Math.min(this.page + 1, this.pageCount(total));
+  }
+
+  protected prev(): void {
+    this.page = Math.max(this.page - 1, 1);
   }
 }
 

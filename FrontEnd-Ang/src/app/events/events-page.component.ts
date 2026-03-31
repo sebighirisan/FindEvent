@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Store } from '@ngxs/store';
-import { combineLatest } from 'rxjs';
+import { combineLatest, map } from 'rxjs';
 import { EventCardComponent } from './event-card.component';
 import { EventsListQuery, EventsSort } from './event.model';
 import { LoadEventsList } from './state/events.actions';
@@ -26,6 +27,15 @@ export class EventsPageComponent implements OnInit {
   protected readonly total$ = this.store.select(EventsState.listTotal);
   protected readonly loading$ = this.store.select(EventsState.loading);
   protected readonly query$ = this.store.select(EventsState.listQuery);
+  protected readonly pager = toSignal(
+    combineLatest([this.total$, this.query$]).pipe(
+      map(([total, query]) => {
+        const maxPage = Math.max(1, Math.ceil(total / query.pageSize));
+        return { currentPage: query.page, maxPage };
+      })
+    ),
+    { initialValue: { currentPage: 1, maxPage: 1 } }
+  );
 
   protected readonly form = this.fb.nonNullable.group({
     search: [''],
@@ -84,26 +94,23 @@ export class EventsPageComponent implements OnInit {
   }
 
   protected nextPage(): void {
-    combineLatest([this.total$, this.query$]).subscribe(([total, query]) => {
-      const maxPage = Math.max(1, Math.ceil(total / query.pageSize));
-      if (query.page >= maxPage) return;
-      this.router.navigate([], {
-        relativeTo: this.route,
-        queryParams: { page: query.page + 1 },
-        queryParamsHandling: 'merge',
-      });
-    }).unsubscribe();
+    const { currentPage, maxPage } = this.pager();
+    if (currentPage >= maxPage) return;
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { page: currentPage + 1 },
+      queryParamsHandling: 'merge',
+    });
   }
 
   protected prevPage(): void {
-    this.query$.subscribe((query) => {
-      if (query.page <= 1) return;
-      this.router.navigate([], {
-        relativeTo: this.route,
-        queryParams: { page: query.page - 1 },
-        queryParamsHandling: 'merge',
-      });
-    }).unsubscribe();
+    const { currentPage } = this.pager();
+    if (currentPage <= 1) return;
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { page: currentPage - 1 },
+      queryParamsHandling: 'merge',
+    });
   }
 }
 

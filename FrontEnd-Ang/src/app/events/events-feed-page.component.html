@@ -11,17 +11,38 @@
       </div>
     </div>
 
-    <div class="grid" *ngIf="mode === 'trending'">
-      <app-event-card *ngFor="let item of (trending$ | async)" [event]="item"></app-event-card>
-    </div>
+    <ng-container *ngIf="mode === 'trending' && (trending$ | async) as items">
+      <div class="grid">
+        <app-event-card *ngFor="let item of (items | slice : (page - 1) * pageSize : page * pageSize)" [event]="item"></app-event-card>
+      </div>
+      <div class="pager" *ngIf="items.length > pageSize">
+        <button class="btn btn-outline-light btn-sm" type="button" (click)="prev()" [disabled]="page === 1">Previous</button>
+        <span>Page {{ page }} / {{ pageCount(items.length) }}</span>
+        <button class="btn btn-outline-light btn-sm" type="button" (click)="next(items.length)" [disabled]="page >= pageCount(items.length)">Next</button>
+      </div>
+    </ng-container>
 
-    <div class="grid" *ngIf="mode === 'upcoming'">
-      <app-event-card *ngFor="let item of (upcoming$ | async)" [event]="item"></app-event-card>
-    </div>
+    <ng-container *ngIf="mode === 'upcoming' && (upcoming$ | async) as items">
+      <div class="grid">
+        <app-event-card *ngFor="let item of (items | slice : (page - 1) * pageSize : page * pageSize)" [event]="item"></app-event-card>
+      </div>
+      <div class="pager" *ngIf="items.length > pageSize">
+        <button class="btn btn-outline-light btn-sm" type="button" (click)="prev()" [disabled]="page === 1">Previous</button>
+        <span>Page {{ page }} / {{ pageCount(items.length) }}</span>
+        <button class="btn btn-outline-light btn-sm" type="button" (click)="next(items.length)" [disabled]="page >= pageCount(items.length)">Next</button>
+      </div>
+    </ng-container>
 
-    <div class="grid" *ngIf="mode === 'recommended'">
-      <app-event-card *ngFor="let item of (recommended$ | async)" [event]="item"></app-event-card>
-    </div>
+    <ng-container *ngIf="mode === 'recommended' && (recommended$ | async) as items">
+      <div class="grid">
+        <app-event-card *ngFor="let item of (items | slice : (page - 1) * pageSize : page * pageSize)" [event]="item"></app-event-card>
+      </div>
+      <div class="pager" *ngIf="items.length > pageSize">
+        <button class="btn btn-outline-light btn-sm" type="button" (click)="prev()" [disabled]="page === 1">Previous</button>
+        <span>Page {{ page }} / {{ pageCount(items.length) }}</span>
+        <button class="btn btn-outline-light btn-sm" type="button" (click)="next(items.length)" [disabled]="page >= pageCount(items.length)">Next</button>
+      </div>
+    </ng-container>
   </div>
 </section>
 
