@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { delay, map, switchMap } from 'rxjs/operators';
 import { EventsApiService } from '../services/events-api.service';
-import { UserProfileData, UserProfileViewData, UserRelationData } from './user.model';
+import { UserProfileData, UserProfileViewData, UserRelationData } from 'app/shared/models/user.model';
 
 @Injectable({ providedIn: 'root' })
 export class UsersApiService {

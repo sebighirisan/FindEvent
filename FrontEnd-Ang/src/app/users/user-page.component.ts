@@ -4,8 +4,8 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { EventCardComponent } from '../events/event-card/event-card.component';
-import { UserProfileViewData, UserRelationData } from './user.model';
-import { UsersApiService } from './users-api.service';
+import { UserProfileViewData, UserRelationData } from '../shared/models/user.model';
+import { UsersApiService } from 'app/services/users-api.service';
 
 @Component({
   selector: 'app-user-page',

@@ -7,8 +7,8 @@
 
     <article class="panel mb-4">
       <h2 class="mb-3">Pending</h2>
-      <div *ngIf="pending$ | async as pending; else nonePending">
-        <div class="item" *ngFor="let item of pending">
+      @for (item of pending$ | async; track item.id) {
+        <div class="item">
           <div class="item-main">
             <strong>{{ item.name }}</strong>
             <span class="meta">by {{ item.uploadedBy }} • {{ item.type }} • {{ item.location }}</span>
@@ -18,29 +18,28 @@
             <button type="button" class="btn btn-danger btn-sm" (click)="reject(item.id)">Reject</button>
           </div>
         </div>
-      </div>
-      <ng-template #nonePending>
+      } @empty {
         <p class="mb-0 text-muted-line">No pending submissions.</p>
-      </ng-template>
+      }
     </article>
 
     <article class="panel">
       <h2 class="mb-3">Processed</h2>
-      <div *ngIf="processed$ | async as processed; else noneProcessed">
-        <div class="item" *ngFor="let item of processed">
+      @for (item of processed$ | async; track item.id) {
+        <div class="item">
           <div class="item-main">
             <strong>{{ item.name }}</strong>
             <span class="meta">
               Status: {{ item.status }}
-              <span *ngIf="item.rejectionReason"> • Reason: {{ item.rejectionReason }}</span>
+              @if (item.rejectionReason) {
+                <span> • Reason: {{ item.rejectionReason }}</span>
+              }
             </span>
           </div>
         </div>
-      </div>
-      <ng-template #noneProcessed>
+      } @empty {
         <p class="mb-0 text-muted-line">No processed submissions.</p>
-      </ng-template>
+      }
     </article>
   </div>
 </section>
-

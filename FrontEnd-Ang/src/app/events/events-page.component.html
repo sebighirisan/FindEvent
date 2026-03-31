@@ -46,7 +46,9 @@
     </div>
 
     <div class="grid">
-      <app-event-card *ngFor="let event of (items$ | async)" [event]="event"></app-event-card>
+      @for (event of ((items$ | async) ?? []); track event.id) {
+        <app-event-card [event]="event"></app-event-card>
+      }
     </div>
 
     <div class="d-flex justify-content-end align-items-center gap-2 mt-3">

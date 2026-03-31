@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { EventCardComponent } from '../event-card/event-card.component';
-import { EventCardData } from '../../models/event.model';
+import { EventCardData } from '../../shared/models/event.model';
 
 @Component({
   selector: 'app-events-demo-page',

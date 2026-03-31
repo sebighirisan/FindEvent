@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs/operators';
-import { EventCardData } from '../../models/event.model';
+import { EventCardData } from '../../shared/models/event.model';
 import { EventsApiService } from '../../services/events-api.service';
 
 @Component({

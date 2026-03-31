@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { EventSubmission } from '../../models/event.model';
-import { EventModerationService } from 'app/services/event-moderation.service';
+import { EventSubmission } from '../../shared/models/event.model';
+import { AdminService } from 'app/services/admin.service';
 
 @Component({
   selector: 'app-add-event-page',
@@ -13,7 +13,7 @@ import { EventModerationService } from 'app/services/event-moderation.service';
 })
 export class AddEventPageComponent {
   private readonly fb = inject(FormBuilder);
-  private readonly moderation = inject(EventModerationService);
+  private readonly moderation = inject(AdminService);
 
   protected lastSubmission: EventSubmission | null = null;
 

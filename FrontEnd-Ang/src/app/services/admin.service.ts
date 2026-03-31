@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, map } from 'rxjs';
-import { EventCardData, EventSubmission, EventSubmissionDraft } from '../models/event.model';
-import { EventsApiService } from '../services/events-api.service';
+import { EventCardData, EventSubmission, EventSubmissionDraft } from '../shared/models/event.model';
+import { EventsApiService } from './events-api.service';
 
 @Injectable({ providedIn: 'root' })
-export class EventModerationService {
+export class AdminService {
   private readonly submissionsSubject = new BehaviorSubject<EventSubmission[]>([]);
 
   constructor(private readonly eventsApi: EventsApiService) {}

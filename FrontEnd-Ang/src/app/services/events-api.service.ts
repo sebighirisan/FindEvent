@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { delay, map } from 'rxjs/operators';
-import { EventCardData, EventsListQuery } from '../models/event.model';
+import { EventCardData, EventsListQuery } from '../shared/models/event.model';
 
 interface EventsListResponse {
   items: EventCardData[];

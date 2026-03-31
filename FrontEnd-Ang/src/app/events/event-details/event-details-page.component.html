@@ -1,54 +1,57 @@
 <section class="event-details-page">
-  <div class="container py-4 py-lg-5" *ngIf="!loading && event as item; else loadingOrMissing">
-    <div class="mb-3">
-      <a routerLink="/events" class="back-link"><i class="bi bi-arrow-left me-1"></i>Back to events</a>
-    </div>
-
-    <article class="details-card">
-      <div class="details-image-wrap mb-4">
-        <img *ngIf="imageSrc; else placeholder" [src]="imageSrc" [alt]="item.name + ' image'" class="details-image" />
-        <ng-template #placeholder>
-          <div class="details-image placeholder d-flex align-items-center justify-content-center">
-            <i class="bi bi-image"></i>
-          </div>
-        </ng-template>
+  @if (!loading && event; as item) {
+    <div class="container py-4 py-lg-5">
+      <div class="mb-3">
+        <a routerLink="/events" class="back-link"><i class="bi bi-arrow-left me-1"></i>Back to events</a>
       </div>
 
-      <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
-        <div>
-          <h1 class="mb-1">{{ item.name }}</h1>
-          <div class="meta-line">Uploaded by {{ item.uploadedBy }}</div>
+      <article class="details-card">
+        <div class="details-image-wrap mb-4">
+          @if (imageSrc) {
+            <img [src]="imageSrc" [alt]="item.name + ' image'" class="details-image" />
+          } @else {
+            <div class="details-image placeholder d-flex align-items-center justify-content-center">
+              <i class="bi bi-image"></i>
+            </div>
+          }
         </div>
-        <span class="event-type">{{ item.type }}</span>
-      </div>
 
-      <p class="description mt-3">{{ item.description }}</p>
+        <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
+          <div>
+            <h1 class="mb-1">{{ item.name }}</h1>
+            <div class="meta-line">Uploaded by {{ item.uploadedBy }}</div>
+          </div>
+          <span class="event-type">{{ item.type }}</span>
+        </div>
 
-      <div class="meta-grid mt-3">
-        <div><strong>Location:</strong> {{ item.location }}</div>
-        <div><strong>Start:</strong> {{ item.startDate | date: 'dd MMM yyyy, HH:mm' }}</div>
-        <div *ngIf="item.endDate"><strong>End:</strong> {{ item.endDate | date: 'dd MMM yyyy, HH:mm' }}</div>
-        <div><strong>Attending:</strong> {{ item.attendingCount }}</div>
-        <div><strong>Interested:</strong> {{ item.interestedCount }}</div>
-      </div>
+        <p class="description mt-3">{{ item.description }}</p>
 
-      <div class="d-flex gap-2 mt-4 flex-wrap">
-        <button type="button" class="btn btn-outline-light" (click)="showOnMap()">
-          <i class="bi bi-map me-1"></i>Show on Map
-        </button>
-        <button type="button" class="btn btn-gradient" (click)="openLink()">
-          <i class="bi bi-box-arrow-up-right me-1"></i>Open Link
-        </button>
-      </div>
-    </article>
-  </div>
+        <div class="meta-grid mt-3">
+          <div><strong>Location:</strong> {{ item.location }}</div>
+          <div><strong>Start:</strong> {{ item.startDate | date: 'dd MMM yyyy, HH:mm' }}</div>
+          @if (item.endDate) {
+            <div><strong>End:</strong> {{ item.endDate | date: 'dd MMM yyyy, HH:mm' }}</div>
+          }
+          <div><strong>Attending:</strong> {{ item.attendingCount }}</div>
+          <div><strong>Interested:</strong> {{ item.interestedCount }}</div>
+        </div>
 
-  <ng-template #loadingOrMissing>
+        <div class="d-flex gap-2 mt-4 flex-wrap">
+          <button type="button" class="btn btn-outline-light" (click)="showOnMap()">
+            <i class="bi bi-map me-1"></i>Show on Map
+          </button>
+          <button type="button" class="btn btn-gradient" (click)="openLink()">
+            <i class="bi bi-box-arrow-up-right me-1"></i>Open Link
+          </button>
+        </div>
+      </article>
+    </div>
+  } @else {
     <div class="container py-5">
       <div class="details-card">
         <h2 class="mb-2">{{ loading ? 'Loading event...' : 'Event not found' }}</h2>
       </div>
     </div>
-  </ng-template>
+  }
 </section>
 

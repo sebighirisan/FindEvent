@@ -5,14 +5,16 @@
         <h2 class="event-title mb-1">{{ event.name }}</h2>
         <div class="event-meta">
           Uploaded by
-          <a
-            *ngIf="event.uploadedById; else uploaderText"
-            class="uploader-link"
-            [routerLink]="['/users', event.uploadedById]"
-          >
+          @if (event.uploadedById) {
+            <a
+              class="uploader-link"
+              [routerLink]="['/users', event.uploadedById]"
+            >
+              {{ event.uploadedBy }}
+            </a>
+          } @else {
             {{ event.uploadedBy }}
-          </a>
-          <ng-template #uploaderText>{{ event.uploadedBy }}</ng-template>
+          }
         </div>
       </div>
 
@@ -49,7 +51,9 @@
 
     <div class="event-dates mb-3">
       <div><strong>Start:</strong> {{ event.startDate | date: 'dd MMM yyyy, HH:mm' }}</div>
-      <div *ngIf="event.endDate"><strong>End:</strong> {{ event.endDate | date: 'dd MMM yyyy, HH:mm' }}</div>
+      @if (event.endDate) {
+        <div><strong>End:</strong> {{ event.endDate | date: 'dd MMM yyyy, HH:mm' }}</div>
+      }
     </div>
 
     <div class="event-stats mb-3">

@@ -6,7 +6,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { combineLatest, map } from 'rxjs';
 import { EventCardComponent } from './event-card/event-card.component';
-import { EventsListQuery, EventsSort } from '../models/event.model';
+import { EventsListQuery, EventsSort } from '../shared/models/event.model';
 import { EventsState } from 'app/ngxs/state/events.state';
 import { LoadEventsList } from 'app/ngxs/actions/events.actions';
 

@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { EventSubmission } from '../models/event.model';
-import { EventModerationService } from 'app/services/event-moderation.service';
+import { EventSubmission } from '../shared/models/event.model';
+import { AdminService } from 'app/services/admin.service';
 
 @Component({
   selector: 'app-admin-events-page',
@@ -11,7 +11,7 @@ import { EventModerationService } from 'app/services/event-moderation.service';
   styleUrl: './admin-events-page.component.scss',
 })
 export class AdminEventsPageComponent implements OnInit {
-  private readonly moderation = inject(EventModerationService);
+  private readonly moderation = inject(AdminService);
 
   protected pending$!: Observable<EventSubmission[]>;
   protected processed$!: Observable<EventSubmission[]>;

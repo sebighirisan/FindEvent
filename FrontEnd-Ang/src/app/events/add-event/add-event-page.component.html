@@ -46,12 +46,14 @@
       </form>
     </article>
 
-    <article class="result-card mt-3" *ngIf="lastSubmission as item">
-      <h2 class="mb-2">Submitted</h2>
-      <p class="mb-0">
-        Event <strong>{{ item.name }}</strong> has status <strong>{{ item.status }}</strong
-        >.
-      </p>
-    </article>
+    @if (lastSubmission; as item) {
+      <article class="result-card mt-3">
+        <h2 class="mb-2">Submitted</h2>
+        <p class="mb-0">
+          Event <strong>{{ item.name }}</strong> has status <strong>{{ item.status }}</strong
+          >.
+        </p>
+      </article>
+    }
   </div>
 </section>

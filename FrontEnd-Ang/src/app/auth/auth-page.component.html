@@ -51,7 +51,7 @@
                 (ngSubmit)="onSubmit()"
                 novalidate
               >
-                <ng-container *ngIf="mode() === 'login'; else signupBlock">
+                @if (mode() === 'login') {
                   <div class="mb-3">
                     <label for="loginEmail" class="form-label">Email</label>
                     <input
@@ -89,9 +89,7 @@
                     </div>
                     <a href="#" class="auth-link-muted">Forgot password?</a>
                   </div>
-                </ng-container>
-
-                <ng-template #signupBlock>
+                } @else {
                   <div class="mb-3">
                     <label for="signupName" class="form-label">Name</label>
                     <input
@@ -156,7 +154,7 @@
                       </div>
                     }
                   </div>
-                </ng-template>
+                }
 
                 <button
                   type="submit"

@@ -12,14 +12,13 @@
         </h2>
         <a routerLink="/events/trending" class="view-more">View all</a>
       </div>
-      <ng-container *ngIf="trending$ | async as trending">
+      @if (trending$ | async; as trending) {
         <div class="grid">
-          <app-event-card
-            *ngFor="let item of trending"
-            [event]="item"
-          ></app-event-card>
+          @for (item of trending; track item.id) {
+            <app-event-card [event]="item"></app-event-card>
+          }
         </div>
-      </ng-container>
+      }
     </div>
 
     <div class="section-card mb-4">
@@ -29,14 +28,13 @@
         </h2>
         <a routerLink="/events/upcoming" class="view-more">View all</a>
       </div>
-      <ng-container *ngIf="upcoming$ | async as upcoming">
+      @if (upcoming$ | async; as upcoming) {
         <div class="grid">
-          <app-event-card
-            *ngFor="let item of upcoming"
-            [event]="item"
-          ></app-event-card>
+          @for (item of upcoming; track item.id) {
+            <app-event-card [event]="item"></app-event-card>
+          }
         </div>
-      </ng-container>
+      }
     </div>
 
     <div class="section-card">
@@ -46,14 +44,13 @@
         </h2>
         <a routerLink="/events/recommended" class="view-more">View all</a>
       </div>
-      <ng-container *ngIf="recommended$ | async as recommended">
+      @if (recommended$ | async; as recommended) {
         <div class="grid">
-          <app-event-card
-            *ngFor="let item of recommended"
-            [event]="item"
-          ></app-event-card>
+          @for (item of recommended; track item.id) {
+            <app-event-card [event]="item"></app-event-card>
+          }
         </div>
-      </ng-container>
+      }
     </div>
   </div>
 </section>

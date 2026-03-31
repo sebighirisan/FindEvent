@@ -1,7 +1,7 @@
 import { CommonModule, DatePipe } from '@angular/common';
 import { Component, Input, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { EventCardData } from '../../models/event.model';
+import { EventCardData } from '../../shared/models/event.model';
 
 @Component({
   selector: 'app-event-card',

@@ -13,38 +13,50 @@
       </div>
     </div>
 
-    <ng-container *ngIf="mode === 'trending' && (trending$ | async) as items">
+    @if (mode === 'trending' && (trending$ | async); as items) {
       <div class="grid">
-        <app-event-card *ngFor="let item of (items | slice : (page - 1) * pageSize : page * pageSize)" [event]="item"></app-event-card>
+        @for (item of (items | slice : (page - 1) * pageSize : page * pageSize); track item.id) {
+          <app-event-card [event]="item"></app-event-card>
+        }
       </div>
-      <div class="pager" *ngIf="items.length > pageSize">
-        <button class="btn btn-outline-light btn-sm" type="button" (click)="prev()" [disabled]="page === 1">Previous</button>
-        <span>Page {{ page }} / {{ pageCount(items.length) }}</span>
-        <button class="btn btn-outline-light btn-sm" type="button" (click)="next(items.length)" [disabled]="page >= pageCount(items.length)">Next</button>
-      </div>
-    </ng-container>
+      @if (items.length > pageSize) {
+        <div class="pager">
+          <button class="btn btn-outline-light btn-sm" type="button" (click)="prev()" [disabled]="page === 1">Previous</button>
+          <span>Page {{ page }} / {{ pageCount(items.length) }}</span>
+          <button class="btn btn-outline-light btn-sm" type="button" (click)="next(items.length)" [disabled]="page >= pageCount(items.length)">Next</button>
+        </div>
+      }
+    }
 
-    <ng-container *ngIf="mode === 'upcoming' && (upcoming$ | async) as items">
+    @if (mode === 'upcoming' && (upcoming$ | async); as items) {
       <div class="grid">
-        <app-event-card *ngFor="let item of (items | slice : (page - 1) * pageSize : page * pageSize)" [event]="item"></app-event-card>
+        @for (item of (items | slice : (page - 1) * pageSize : page * pageSize); track item.id) {
+          <app-event-card [event]="item"></app-event-card>
+        }
       </div>
-      <div class="pager" *ngIf="items.length > pageSize">
-        <button class="btn btn-outline-light btn-sm" type="button" (click)="prev()" [disabled]="page === 1">Previous</button>
-        <span>Page {{ page }} / {{ pageCount(items.length) }}</span>
-        <button class="btn btn-outline-light btn-sm" type="button" (click)="next(items.length)" [disabled]="page >= pageCount(items.length)">Next</button>
-      </div>
-    </ng-container>
+      @if (items.length > pageSize) {
+        <div class="pager">
+          <button class="btn btn-outline-light btn-sm" type="button" (click)="prev()" [disabled]="page === 1">Previous</button>
+          <span>Page {{ page }} / {{ pageCount(items.length) }}</span>
+          <button class="btn btn-outline-light btn-sm" type="button" (click)="next(items.length)" [disabled]="page >= pageCount(items.length)">Next</button>
+        </div>
+      }
+    }
 
-    <ng-container *ngIf="mode === 'recommended' && (recommended$ | async) as items">
+    @if (mode === 'recommended' && (recommended$ | async); as items) {
       <div class="grid">
-        <app-event-card *ngFor="let item of (items | slice : (page - 1) * pageSize : page * pageSize)" [event]="item"></app-event-card>
+        @for (item of (items | slice : (page - 1) * pageSize : page * pageSize); track item.id) {
+          <app-event-card [event]="item"></app-event-card>
+        }
       </div>
-      <div class="pager" *ngIf="items.length > pageSize">
-        <button class="btn btn-outline-light btn-sm" type="button" (click)="prev()" [disabled]="page === 1">Previous</button>
-        <span>Page {{ page }} / {{ pageCount(items.length) }}</span>
-        <button class="btn btn-outline-light btn-sm" type="button" (click)="next(items.length)" [disabled]="page >= pageCount(items.length)">Next</button>
-      </div>
-    </ng-container>
+      @if (items.length > pageSize) {
+        <div class="pager">
+          <button class="btn btn-outline-light btn-sm" type="button" (click)="prev()" [disabled]="page === 1">Previous</button>
+          <span>Page {{ page }} / {{ pageCount(items.length) }}</span>
+          <button class="btn btn-outline-light btn-sm" type="button" (click)="next(items.length)" [disabled]="page >= pageCount(items.length)">Next</button>
+        </div>
+      }
+    }
   </div>
 </section>
 

@@ -53,7 +53,9 @@
           </div>
 
           <button type="submit" class="btn btn-gradient">Save Preferences</button>
-          <span class="save-ok ms-2" *ngIf="preferencesSaved">Saved</span>
+          @if (preferencesSaved) {
+            <span class="save-ok ms-2">Saved</span>
+          }
         </form>
       </article>
 
@@ -66,9 +68,9 @@
               Email
             </label>
             <input id="email" type="email" class="form-control" formControlName="email" />
-            <div class="invalid-feedback d-block" *ngIf="accountForm.controls.email.touched && accountForm.controls.email.invalid">
-              Please enter a valid email address.
-            </div>
+            @if (accountForm.controls.email.touched && accountForm.controls.email.invalid) {
+              <div class="invalid-feedback d-block">Please enter a valid email address.</div>
+            }
           </div>
 
           <div class="mb-3">
@@ -77,12 +79,11 @@
               Current password
             </label>
             <input id="currentPassword" type="password" class="form-control" formControlName="currentPassword" />
-            <div
-              class="invalid-feedback d-block"
-              *ngIf="accountForm.controls.currentPassword.touched && accountForm.controls.currentPassword.invalid"
-            >
-              Current password must be at least 8 characters.
-            </div>
+            @if (accountForm.controls.currentPassword.touched && accountForm.controls.currentPassword.invalid) {
+              <div class="invalid-feedback d-block">
+                Current password must be at least 8 characters.
+              </div>
+            }
           </div>
 
           <div class="mb-3">
@@ -99,11 +100,15 @@
               Confirm new password
             </label>
             <input id="confirmPassword" type="password" class="form-control" formControlName="confirmPassword" />
-            <div class="invalid-feedback d-block" *ngIf="passwordMismatch">Passwords do not match.</div>
+            @if (passwordMismatch) {
+              <div class="invalid-feedback d-block">Passwords do not match.</div>
+            }
           </div>
 
           <button type="submit" class="btn btn-gradient">Update Account</button>
-          <span class="save-ok ms-2" *ngIf="accountSaved">Updated</span>
+          @if (accountSaved) {
+            <span class="save-ok ms-2">Updated</span>
+          }
         </form>
       </article>
     </div>

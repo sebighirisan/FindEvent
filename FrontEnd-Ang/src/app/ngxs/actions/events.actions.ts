@@ -1,4 +1,4 @@
-import { EventsListQuery } from "../../models/event.model";
+import { EventsListQuery } from "../../shared/models/event.model";
 
 export class LoadDashboardData {
   static readonly type = '[Events] Load Dashboard Data';

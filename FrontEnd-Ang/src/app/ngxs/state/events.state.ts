@@ -8,7 +8,7 @@ import {
   LoadTrendingPage,
   LoadUpcomingPage,
 } from '../actions/events.actions';
-import { EventCardData, EventsListQuery } from '../../models/event.model';
+import { EventCardData, EventsListQuery } from '../../shared/models/event.model';
 import { EventsApiService } from '../../services/events-api.service';
 
 export interface EventsStateModel {
