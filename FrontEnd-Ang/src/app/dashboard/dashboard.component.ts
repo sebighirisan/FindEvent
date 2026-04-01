@@ -5,10 +5,11 @@ import { Store } from '@ngxs/store';
 import { EventCardComponent } from '../events/event-card/event-card.component';
 import { EventsState } from 'app/ngxs/state/events.state';
 import { LoadDashboardData } from 'app/ngxs/actions/events.actions';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CommonModule, RouterLink, EventCardComponent],
+  imports: [CommonModule, RouterLink, EventCardComponent, TranslateModule],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
 })

@@ -9,40 +9,40 @@
             <div class="col-12 col-lg-5 auth-left p-4 p-lg-5">
               <div class="auth-brand mb-3">
                 <div class="auth-logo-pill">FindEvent</div>
-                <div class="auth-tagline">Events management, simplified.</div>
+                <div class="auth-tagline">{{ 'auth.aside.tagline' | translate }}</div>
               </div>
 
               <div class="auth-bullets">
                 <div class="bullet">
                   <i class="bi bi-calendar-plus bullet-icon" aria-hidden="true"></i>
-                  <span>Submit your events in seconds</span>
+                  <span>{{ 'auth.aside.bullet1' | translate }}</span>
                 </div>
                 <div class="bullet">
                   <i class="bi bi-search-heart bullet-icon" aria-hidden="true"></i>
-                  <span>Search concerts, performances, racing</span>
+                  <span>{{ 'auth.aside.bullet2' | translate }}</span>
                 </div>
                 <div class="bullet">
                   <i class="bi bi-stars bullet-icon" aria-hidden="true"></i>
-                  <span>Stay updated with recommendations</span>
+                  <span>{{ 'auth.aside.bullet3' | translate }}</span>
                 </div>
               </div>
 
               <div class="auth-left-footer mt-4">
                 <div class="small text-white-50">
-                  {{ mode() === 'login' ? "Don't have an account?" : 'Already have an account?' }}
+                  {{ (mode() === 'login' ? 'auth.footer.signup' : 'auth.footer.login') | translate }}
                 </div>
                 <a [routerLink]="mode() === 'login' ? '/signup' : '/login'" class="auth-link">
-                  {{ mode() === 'login' ? 'Signup' : 'Login' }}
+                  {{ (mode() === 'login' ? 'signup' : 'login') | translate }}
                 </a>
               </div>
             </div>
 
             <div class="col-12 col-lg-7 auth-right p-4 p-lg-5">
               <h1 class="auth-title">
-                {{ mode() === 'login' ? 'Welcome back' : 'Create your account' }}
+                {{ (mode() === 'login' ? 'auth.title.login' : 'auth.title.signup') | translate }}
               </h1>
               <p class="auth-subtitle">
-                {{ mode() === 'login' ? 'Sign in to continue.' : 'Join and start managing events.' }}
+                {{ (mode() === 'login' ? 'auth.subtitle.login' : 'auth.subtitle.signup') | translate }}
               </p>
 
               <form
@@ -53,104 +53,132 @@
               >
                 @if (mode() === 'login') {
                   <div class="mb-3">
-                    <label for="loginEmail" class="form-label">Email</label>
+                    <label for="loginEmail" class="form-label">
+                      {{ 'auth.form.label.email-username' | translate }}
+                    </label>
                     <input
                       id="loginEmail"
                       type="email"
                       class="form-control"
                       formControlName="email"
-                      placeholder="you@example.com"
-                      autocomplete="email"
+                      placeholder="john.doe@example.com"
                     />
                     @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
-                      <div class="invalid-feedback d-block">Please enter a valid email.</div>
+                      <div class="invalid-feedback d-block">{{ 'auth.form.error.email-username' | translate }}</div>
                     }
                   </div>
 
                   <div class="mb-3">
-                    <label for="loginPassword" class="form-label">Password</label>
+                    <label for="loginPassword" class="form-label">{{ 'auth.form.label.password' | translate }}</label>
                     <input
                       id="loginPassword"
                       type="password"
                       class="form-control"
                       formControlName="password"
                       placeholder="Your password"
-                      autocomplete="current-password"
                     />
                     @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
-                      <div class="invalid-feedback d-block">Password must be at least 8 characters.</div>
+                      <div class="invalid-feedback d-block">{{ 'auth.form.error.password.empty' | translate }}</div>
                     }
                   </div>
 
                   <div class="d-flex align-items-center justify-content-between mb-3">
                     <div class="form-check">
                       <input id="rememberMe" class="form-check-input" type="checkbox" />
-                      <label class="form-check-label text-white-50" for="rememberMe">Remember me</label>
+                      <label class="form-check-label text-white-50" for="rememberMe">{{
+                        'auth.form.check.remember-me' | translate
+                      }}</label>
                     </div>
-                    <a href="#" class="auth-link-muted">Forgot password?</a>
+                    <a href="#" class="auth-link-muted">{{ 'auth.form.check.forgot-password' | translate }}</a>
                   </div>
                 } @else {
                   <div class="mb-3">
-                    <label for="signupName" class="form-label">Name</label>
+                    <label for="signupFirstName" class="form-label">{{
+                      'auth.form.label.first-name' | translate
+                    }}</label>
                     <input
-                      id="signupName"
+                      id="signupFirstName"
                       type="text"
                       class="form-control"
-                      formControlName="name"
-                      placeholder="Your name"
-                      autocomplete="name"
+                      formControlName="firstName"
+                      placeholder="John"
                     />
-                    @if (signupForm.controls.name.touched && signupForm.controls.name.invalid) {
-                      <div class="invalid-feedback d-block">Name must be at least 2 characters.</div>
+                    @if (signupForm.controls.firstName.touched && signupForm.controls.firstName.invalid) {
+                      <div class="invalid-feedback d-block">{{ 'auth.form.error.first-name' | translate }}</div>
                     }
                   </div>
 
                   <div class="mb-3">
-                    <label for="signupEmail" class="form-label">Email</label>
+                    <label for="signupLastName" class="form-label">{{ 'auth.form.label.last-name' | translate }}</label>
+                    <input
+                      id="signupLastName"
+                      type="text"
+                      class="form-control"
+                      formControlName="lastName"
+                      placeholder="Doe"
+                    />
+                    @if (signupForm.controls.lastName.touched && signupForm.controls.lastName.invalid) {
+                      <div class="invalid-feedback d-block">{{ 'auth.form.error.last-name' | translate }}</div>
+                    }
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="signupUserName" class="form-label">{{ 'auth.form.label.username' | translate }}</label>
+                    <input
+                      id="signupUserName"
+                      type="text"
+                      class="form-control"
+                      formControlName="userName"
+                      placeholder="JohnDoe23!"
+                    />
+                    @if (signupForm.controls.userName.touched && signupForm.controls.userName.invalid) {
+                      <div class="invalid-feedback d-block">{{ 'auth.form.error.username' | translate }}</div>
+                    }
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="signupEmail" class="form-label">{{ 'auth.form.label.email' | translate }}</label>
                     <input
                       id="signupEmail"
                       type="email"
                       class="form-control"
                       formControlName="email"
                       placeholder="you@example.com"
-                      autocomplete="email"
                     />
                     @if (signupForm.controls.email.touched && signupForm.controls.email.invalid) {
-                      <div class="invalid-feedback d-block">Please enter a valid email.</div>
+                      <div class="invalid-feedback d-block">{{ 'auth.form.error.email' | translate }}</div>
                     }
                   </div>
 
                   <div class="mb-3">
-                    <label for="signupPassword" class="form-label">Password</label>
-                    <input
-                      id="signupPassword"
-                      type="password"
-                      class="form-control"
-                      formControlName="password"
-                      placeholder="At least 8 characters"
-                      autocomplete="new-password"
-                    />
+                    <label for="signupPassword" class="form-label">{{ 'auth.form.label.password' | translate }}</label>
+                    <input id="signupPassword" type="password" class="form-control" formControlName="password" />
                     @if (signupForm.controls.password.touched && signupForm.controls.password.invalid) {
-                      <div class="invalid-feedback d-block">Password must be at least 8 characters.</div>
+                      <div class="invalid-feedback d-block">{{ 'auth.form.error.password' | translate }}</div>
                     }
                   </div>
 
                   <div class="mb-3">
-                    <label for="confirmPassword" class="form-label">Confirm password</label>
+                    <label for="signupConfirmPassword" class="form-label">
+                      {{ 'auth.form.label.confirm-password' | translate }}
+                    </label>
                     <input
-                      id="confirmPassword"
+                      id="signupConfirmPassword"
                       type="password"
                       class="form-control"
                       formControlName="confirmPassword"
-                      placeholder="Repeat your password"
-                      autocomplete="new-password"
                     />
                     @if (
                       (signupForm.controls.confirmPassword.touched && signupForm.controls.confirmPassword.invalid) ||
                       passwordMismatch
                     ) {
                       <div class="invalid-feedback d-block">
-                        {{ passwordMismatch ? 'Passwords do not match.' : 'Please confirm your password.' }}
+                        {{
+                          (passwordMismatch
+                            ? 'auth.form.error.confirm-password.mismatch'
+                            : 'auth.form.error.confirm-password'
+                          ) | translate
+                        }}
                       </div>
                     }
                   </div>
@@ -161,12 +189,8 @@
                   class="btn auth-submit w-100 mt-2"
                   [disabled]="mode() === 'login' ? loginForm.invalid : signupForm.invalid"
                 >
-                  {{ mode() === 'login' ? 'Login' : 'Create account' }}
+                  {{ (mode() === 'login' ? 'auth.form.login.submit' : 'auth.form.signup.submit') | translate }}
                 </button>
-
-                <div class="auth-demo mt-3 text-white-50">
-                  {{ demoNotice }}
-                </div>
               </form>
             </div>
           </div>

@@ -1,0 +1,58 @@
+{
+  "signup": "Signup",
+  "login": "Login",
+
+  "auth.aside.tagline": "Events management, simplified.",
+  "auth.aside.bullet1": "Publish your events in seconds",
+  "auth.aside.bullet2": "Search concerts, performances, racing etc.",
+  "auth.aside.bullet3": "Stay updated with recommendations",
+
+  "auth.footer.signup": "Don't have an account?",
+  "auth.footer.login": "Already have an account?",
+
+  "auth.title.signup": "Create your account",
+  "auth.title.login": "Welcome back",
+
+  "auth.subtitle.signup": "Join and start managing events.",
+  "auth.subtitle.login": "Sign in to continue.",
+
+  "auth.form.label.email-username": "Username / Email",
+  "auth.form.label.email": "Email",
+  "auth.form.label.password": "Password",
+  "auth.form.label.username": "Username",
+  "auth.form.label.first-name": "First name",
+  "auth.form.label.last-name": "Last name",
+  "auth.form.label.confirm-password": "Confirm password",
+
+  "auth.form.error.email-username": "Please enter your username or email",
+  "auth.form.error.first-name": "Please enter your first name",
+  "auth.form.error.last-name": "Please enter your last name",
+  "auth.form.error.email": "Please enter a valid email address",
+  "auth.form.error.username": "Username should be 3-30 characters long, start with a letter, and can contain only letters, numbers, dots (.) and underscores (_).",
+  "auth.form.error.password.empty": "Please enter your password",
+  "auth.form.error.password": "Password should be 10-128 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character",
+  "auth.form.error.confirm-password": "Please confirm your password",
+  "auth.form.error.confirm-password.mismatch": "Passwords do not match",
+
+  "auth.form.login.submit": "Login",
+  "auth.form.signup.submit": "Create account",
+
+  "auth.form.check.remember-me": "Remember me",
+  "auth.form.check.forgot-password": "Forgot password?",
+
+  "navbar.links.all-events": "All Events",
+  "navbar.links.trending": "Trending",
+  "navbar.links.upcoming": "Upcoming",
+  "navbar.links.recommended": "Recommended",
+
+  "navbar.dropdown.option.create-event": "Create Event",
+  "navbar.dropdown.option.settings": "Settings / Options",
+  "navbar.dropdown.option.my-profile": "My Profile",
+  "navbar.dropdown.option.logout": "Logout",
+
+  "dashboard.header": "Discover Events",
+  "dashboard.subheader": "Quickly jump into trending, upcoming, and personalized picks.",
+  "dashboard.sections.trending.title": "Trending Events",
+  "dashboard.sections.upcoming.title": "Upcoming Events",
+  "dashboard.sections.recommended.title": "Recommended for you"
+}

@@ -1,0 +1,58 @@
+{
+  "signup": "Înregistrare",
+  "login": "Autentificare",
+
+  "auth.aside.tagline": "Gestionarea evenimentelor, simplificată.",
+  "auth.aside.bullet1": "Publică evenimentele tale în câteva secunde",
+  "auth.aside.bullet2": "Caută concerte, spectacole, curse etc.",
+  "auth.aside.bullet3": "Rămâi la curent cu recomandări",
+
+  "auth.footer.signup": "Nu ai un cont?",
+  "auth.footer.login": "Ai deja un cont?",
+
+  "auth.title.signup": "Creare cont",
+  "auth.title.login": "Bine ai revenit",
+
+  "auth.subtitle.signup": "Alătură-te și începe să gestionezi evenimente.",
+  "auth.subtitle.login": "Autentifică-te pentru a continua.",
+
+  "auth.form.label.email-username": "Nume de utilizator / Email",
+  "auth.form.label.email": "Email",
+  "auth.form.label.password": "Parolă",
+  "auth.form.label.username": "Nume de utilizator",
+  "auth.form.label.first-name": "Prenume",
+  "auth.form.label.last-name": "Nume",
+  "auth.form.label.confirm-password": "Confirmă parola",
+
+  "auth.form.error.email-username": "Vă rugăm să introduceţi numele de utilizator sau adresa de email",
+  "auth.form.error.first-name": "Vă rugăm să introduceţi prenumele",
+  "auth.form.error.last-name": "Vă rugăm să introduceţi numele de familie",
+  "auth.form.error.email": "Vă rugăm să introduceţi o adresă de email validă",
+  "auth.form.error.username": "Numele de utilizator trebuie să aibă între 3 și 30 de caractere, să înceapă cu o literă și poate conține doar litere, cifre, puncte (.) și liniuțe de subliniere (_).",
+  "auth.form.error.password.empty": "Vă rugăm să introduceţi parola",
+  "auth.form.error.password": "Parola trebuie să aibă între 10 și 128 de caractere și să conțină cel puțin o literă mare, o literă mică, o cifră și un caracter special",
+  "auth.form.error.confirm-password": "Vă rugăm să confirmaţi parola",
+  "auth.form.error.confirm-password.mismatch": "Parolele nu se potrivesc",
+
+  "auth.form.login.submit": "Autentifică-te",
+  "auth.form.signup.submit": "Creează cont",
+
+  "auth.form.check.remember-me": "Ţine-mă minte",
+  "auth.form.check.forgot-password": "Aţi uitat parola?",
+
+  "navbar.links.all-events": "Toate evenimentele",
+  "navbar.links.trending": "Populare",
+  "navbar.links.upcoming": "Viitoare",
+  "navbar.links.recommended": "Recomandate",
+
+  "navbar.dropdown.option.create-event": "Creează Eveniment",
+  "navbar.dropdown.option.settings": "Setări / Opţiuni",
+  "navbar.dropdown.option.my-profile": "Profilul Meu",
+  "navbar.dropdown.option.logout": "Deloghează-te",
+
+  "dashboard.header": "Descoperă Evenimente",
+  "dashboard.subheader": "Descoperă rapid recomandările populare, noutățile și sugestiile personalizate.",
+  "dashboard.sections.trending.title": "Evenimente populare",
+  "dashboard.sections.upcoming.title": "Evenimente viitoare",
+  "dashboard.sections.recommended.title": "Recomandate pentru tine"
+}

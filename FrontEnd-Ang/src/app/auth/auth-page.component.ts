@@ -10,10 +10,15 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
+import { noWhitespaceValidator } from 'app/shared/validators/no-whitespace.validator';
+import { passwordValidator } from 'app/shared/validators/password.validator';
+import { usernameValidator } from 'app/shared/validators/username.validator';
+import { customEmailValidator } from 'app/shared/validators/email.validator';
 
 @Component({
   selector: 'app-auth-page',
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, TranslateModule],
   templateUrl: './auth-page.component.html',
   styleUrl: './auth-page.component.scss',
 })
@@ -29,23 +34,23 @@ export class AuthPageComponent {
   );
 
   protected readonly loginForm = this.fb.nonNullable.group({
-    email: ['', [Validators.required, Validators.email]],
+    email: ['', [Validators.required, noWhitespaceValidator()]],
     password: ['', [Validators.required, Validators.minLength(8)]],
   });
 
   protected readonly signupForm = this.fb.nonNullable.group(
     {
-      name: ['', [Validators.required, Validators.minLength(2)]],
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(8)]],
-      confirmPassword: ['', [Validators.required, Validators.minLength(8)]],
+      firstName: ['', [Validators.required, noWhitespaceValidator()]],
+      lastName: ['', [Validators.required, noWhitespaceValidator()]],
+      userName: ['', [Validators.required, usernameValidator()]],
+      email: ['', [Validators.required, customEmailValidator]],
+      password: ['', [Validators.required, passwordValidator()]],
+      confirmPassword: ['', [Validators.required, passwordValidator()]],
     },
     {
       validators: [(group) => this.passwordsMatchValidator(group)],
     }
   );
-
-  protected demoNotice = 'Demo UI only (no backend yet).';
 
   protected onSubmit(): void {
     if (this.mode() === 'login') {

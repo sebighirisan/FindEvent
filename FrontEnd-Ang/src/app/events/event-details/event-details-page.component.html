@@ -1,10 +1,6 @@
 <section class="event-details-page">
   @if (!loading && event; as item) {
     <div class="container py-4 py-lg-5">
-      <div class="mb-3">
-        <a routerLink="/events" class="back-link"><i class="bi bi-arrow-left me-1"></i>Back to events</a>
-      </div>
-
       <article class="details-card">
         <div class="details-image-wrap mb-4">
           @if (imageSrc) {
@@ -54,4 +50,3 @@
     </div>
   }
 </section>
-

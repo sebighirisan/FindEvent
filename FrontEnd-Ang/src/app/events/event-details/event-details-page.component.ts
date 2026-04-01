@@ -1,13 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { switchMap } from 'rxjs/operators';
 import { EventCardData } from '../../shared/models/event.model';
 import { EventsApiService } from '../../services/events-api.service';
 
 @Component({
   selector: 'app-event-details-page',
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule],
   templateUrl: './event-details-page.component.html',
   styleUrl: './event-details-page.component.scss',
 })

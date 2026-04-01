@@ -162,9 +162,13 @@
   box-shadow: 0 0 0 0.2rem rgba(255, 65, 248, 0.18) !important;
 }
 
+.form-control:focus::placeholder {
+  color: transparent !important;
+}
+
 .invalid-feedback {
   margin-top: 0.5rem;
-  color: rgba(255, 210, 210, 0.95) !important;
+  color: rgba(237, 27, 27, 0.95) !important;
   font-size: 0.92rem;
 }
 
@@ -198,8 +202,9 @@
   color: var(--text-secondary);
 }
 
-.auth-demo {
-  font-size: 0.95rem;
+button:disabled {
+  pointer-events: auto;
+  cursor: not-allowed !important;
 }
 
 @media (max-width: 991.98px) {

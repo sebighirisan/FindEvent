@@ -46,7 +46,14 @@ body {
   box-sizing: border-box;
 }
 
+.accent-trending {
+  color: #f59e0b !important;
+}
 
-button:disabled {
-  cursor: not-allowed !important;
+.accent-upcoming {
+  color: #22c55e !important;
+}
+
+.accent-recommended {
+  color: #60a5fa !important;
 }

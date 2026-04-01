@@ -17,11 +17,22 @@
             routerLinkActive="active"
             [routerLinkActiveOptions]="{ exact: true }"
             (click)="closeMenu()"
-            >All Events</a
+            >{{ 'navbar.links.all-events' | translate }}</a
           >
-          <a routerLink="/events/trending" routerLinkActive="active" (click)="closeMenu()">Trending</a>
-          <a routerLink="/events/upcoming" routerLinkActive="active" (click)="closeMenu()">Upcoming</a>
-          <a routerLink="/events/recommended" routerLinkActive="active" (click)="closeMenu()">Recommended</a>
+          <a class="accent-trending" routerLink="/events/trending" routerLinkActive="active" (click)="closeMenu()">
+            <i class="bi bi-fire me-1"></i>{{ 'navbar.links.trending' | translate }}
+          </a>
+          <a class="accent-upcoming" routerLink="/events/upcoming" routerLinkActive="active" (click)="closeMenu()">
+            <i class="bi bi-calendar-check me-2"></i>{{ 'navbar.links.upcoming' | translate }}
+          </a>
+          <a
+            class="accent-recommended"
+            routerLink="/events/recommended"
+            routerLinkActive="active"
+            (click)="closeMenu()"
+          >
+            <i class="bi bi-stars me-1"></i>{{ 'navbar.links.recommended' | translate }}
+          </a>
         </nav>
 
         <div class="nav-actions" [class.open]="isMenuOpen()">
@@ -32,13 +43,17 @@
             @if (isProfileMenuOpen()) {
               <div class="dropdown-menu-box">
                 <a routerLink="/events/add" (click)="closeMenu()">
-                  <i class="bi bi-calendar-plus me-2"></i>Create Event
+                  <i class="bi bi-calendar-plus me-2"></i>{{ 'navbar.dropdown.option.create-event' | translate }}
                 </a>
                 <a routerLink="/settings" (click)="closeMenu()">
-                  <i class="bi bi-sliders me-2"></i>Settings / Options
+                  <i class="bi bi-sliders me-2"></i>{{ 'navbar.dropdown.option.settings' | translate }}
                 </a>
-                <a routerLink="/users/u-alex" (click)="closeMenu()"> <i class="bi bi-person me-2"></i>My Profile </a>
-                <a routerLink="/login" (click)="closeMenu()"> <i class="bi bi-box-arrow-right me-2"></i>Logout </a>
+                <a routerLink="/users/u-alex" (click)="closeMenu()">
+                  <i class="bi bi-person me-2"></i>{{ 'navbar.dropdown.option.my-profile' | translate }}
+                </a>
+                <a routerLink="/login" (click)="closeMenu()">
+                  <i class="bi bi-box-arrow-right me-2"></i>{{ 'navbar.dropdown.option.logout' | translate }}
+                </a>
               </div>
             }
           </div>

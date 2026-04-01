@@ -12,7 +12,7 @@ import { LoadEventsList } from 'app/ngxs/actions/events.actions';
 
 @Component({
   selector: 'app-events-page',
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, EventCardComponent],
+  imports: [CommonModule, ReactiveFormsModule, EventCardComponent],
   templateUrl: './events-page.component.html',
   styleUrl: './events-page.component.scss',
 })
